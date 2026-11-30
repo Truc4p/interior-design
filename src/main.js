@@ -27,7 +27,7 @@ const mat = {
   darkWood: new THREE.MeshStandardMaterial({ color: '#33241a', roughness: 0.42 }),
   libraryWood: new THREE.MeshStandardMaterial({ color: '#c6a579', roughness: 0.72 }),
   libraryTrim: new THREE.MeshStandardMaterial({ color: '#dfc59c', roughness: 0.64 }),
-  mirrorGlass: new THREE.MeshStandardMaterial({ color: '#34483b', roughness: 0.14, metalness: 0.2 }),
+  mirrorGlass: new THREE.MeshStandardMaterial({ color: '#8b9b88', roughness: 0.12, metalness: 0.3 }),
   brass: new THREE.MeshStandardMaterial({ color: '#b28b50', roughness: 0.27, metalness: 0.7 }),
   evergreen: ['#203b2c', '#2b4934', '#3b5739', '#1d3328'].map((color) => (
     new THREE.MeshStandardMaterial({ color, roughness: 0.9 })
@@ -686,41 +686,73 @@ consoleGallery();
 
 function builtInLibrary() {
   const library = new THREE.Group();
-  library.position.set(0, 0, 0);
   scene.add(library);
 
   const wallX = -9.58;
   const centerZ = -1.2;
   const width = 5.7;
-  const height = 6.55;
+  const height = 6.7;
+  const frontX = wallX + 0.42;
+  const glass = new THREE.MeshPhysicalMaterial({
+    color: '#cbd2c8',
+    roughness: 0.18,
+    transparent: true,
+    opacity: 0.34,
+    side: THREE.DoubleSide,
+  });
 
+  // Warm oak backing and substantial trim make this read as built-in cabinetry.
   box(library, [0.3, height, width], mat.libraryWood, [wallX, 3.62, centerZ]);
-  box(library, [0.08, height - 0.22, width - 0.24], mat.darkWood, [wallX + 0.17, 3.62, centerZ], [0, 0, 0], false);
-  box(library, [0.42, 0.18, width + 0.32], mat.libraryTrim, [wallX + 0.02, 6.94, centerZ]);
-  box(library, [0.42, 0.14, width + 0.18], mat.libraryTrim, [wallX + 0.02, 0.42, centerZ]);
+  box(library, [0.42, 0.2, width + 0.34], mat.libraryTrim, [wallX + 0.02, 6.98, centerZ]);
+  box(library, [0.42, 0.16, width + 0.22], mat.libraryTrim, [wallX + 0.02, 0.42, centerZ]);
   for (const z of [centerZ - width / 2, centerZ + width / 2]) {
-    box(library, [0.5, height, 0.2], mat.libraryTrim, [wallX + 0.02, 3.62, z]);
+    box(library, [0.46, height, 0.2], mat.libraryTrim, [wallX + 0.02, 3.62, z]);
   }
-  for (let row = 0; row < 5; row += 1) {
-    const y = 1.25 + row * 1.16;
-    box(library, [0.58, 0.12, width - 0.28], mat.libraryWood, [wallX + 0.18, y, centerZ]);
-    box(library, [0.06, 0.92, 0.06], mat.brass, [wallX + 0.5, y + 0.51, centerZ - width / 2 + 0.18], [0, 0, 0], false);
-    for (let book = 0; book < 8; book += 1) {
-      const bookHeight = 0.46 + ((book + row) % 3) * 0.12;
-      const bookWidth = 0.16 + ((book * 2 + row) % 3) * 0.035;
-      const bookZ = centerZ - width / 2 + 0.38 + book * 0.3;
-      box(
-        library,
-        [0.26, bookHeight, bookWidth],
-        [mat.walnut, mat.libraryTrim, mat.blueRibbon, mat.darkWood][(book + row) % 4],
-        [wallX + 0.52, y + 0.08 + bookHeight / 2, bookZ],
-        [0, (book % 2 === 0 ? -1 : 1) * 0.025, 0],
-      );
+
+  // Lower cupboards and drawers echo the solid base in the reference image.
+  const lowerHeight = 1.78;
+  box(library, [0.12, lowerHeight, width - 0.3], mat.libraryTrim, [frontX, 1.28, centerZ]);
+  for (const z of [centerZ - 1.35, centerZ, centerZ + 1.35]) {
+    box(library, [0.08, 1.45, 1.18], mat.libraryWood, [frontX + 0.08, 1.28, z]);
+    box(library, [0.06, 0.04, 1.06], mat.libraryTrim, [frontX + 0.14, 1.99, z]);
+    sphere(library, 0.055, mat.brass, [frontX + 0.2, 1.28, z], [1, 0.8, 1], 10);
+  }
+  for (const y of [0.66, 1.9]) {
+    box(library, [0.08, 0.06, width - 0.25], mat.libraryTrim, [frontX + 0.18, y, centerZ]);
+  }
+
+  // Four glazed doors give the upper shelves the pale, paneled look.
+  const doorWidth = 1.27;
+  const doorHeight = 3.86;
+  for (let door = 0; door < 4; door += 1) {
+    const z = centerZ - 1.91 + door * 1.27;
+    box(library, [0.08, doorHeight, doorWidth - 0.08], glass, [frontX + 0.03, 4.35, z], [0, 0, 0], false);
+    for (const edge of [-1, 1]) {
+      box(library, [0.1, doorHeight + 0.08, 0.08], mat.libraryTrim, [frontX + 0.1, 4.35, z + edge * (doorWidth / 2 - 0.04)]);
+    }
+    for (const y of [2.4, 6.3]) {
+      box(library, [0.1, 0.08, doorWidth], mat.libraryTrim, [frontX + 0.1, y, z]);
+    }
+    box(library, [0.12, 0.08, doorWidth - 0.08], mat.libraryTrim, [frontX + 0.11, 4.35, z]);
+    sphere(library, 0.045, mat.brass, [frontX + 0.19, 4.35, z + 0.42], [1, 1, 0.7], 10);
+  }
+  for (const y of [2.28, 6.42]) {
+    box(library, [0.2, 0.1, width - 0.18], mat.libraryTrim, [frontX + 0.02, y, centerZ]);
+  }
+
+  for (let row = 0; row < 3; row += 1) {
+    const y = 2.55 + row * 1.28;
+    box(library, [0.32, 0.1, width - 0.32], mat.libraryTrim, [wallX + 0.2, y, centerZ]);
+    for (let book = 0; book < 12; book += 1) {
+      const bookHeight = 0.52 + ((book + row) % 3) * 0.1;
+      const bookWidth = 0.12 + ((book * 2 + row) % 3) * 0.035;
+      const bookZ = centerZ - width / 2 + 0.27 + book * 0.42;
+      box(library, [0.18, bookHeight, bookWidth], [mat.walnut, mat.libraryTrim, mat.blueRibbon, mat.darkWood][(book + row) % 4], [wallX + 0.4, y + 0.08 + bookHeight / 2, bookZ]);
     }
   }
 
-  // A narrow mirror echoes the reference image beside the bookcase.
-  const mirrorZ = centerZ + width / 2 + 1.05;
+  // A framed mirror sits beside the cabinet, as in the reference.
+  const mirrorZ = centerZ + width / 2 + 1.12;
   box(library, [0.2, 3.2, 1.72], mat.libraryTrim, [wallX + 0.02, 4.3, mirrorZ]);
   box(library, [0.06, 2.82, 1.34], mat.mirrorGlass, [wallX + 0.14, 4.3, mirrorZ], [0, 0, 0], false);
   box(library, [0.24, 0.13, 1.9], mat.libraryTrim, [wallX + 0.02, 5.94, mirrorZ]);
@@ -731,12 +763,12 @@ function builtInLibrary() {
   const ladderZ = centerZ - 0.15;
   const ladderAngle = 0.16;
   for (const z of [ladderZ - 0.74, ladderZ + 0.74]) {
-    box(library, [0.14, 5.4, 0.14], mat.libraryTrim, [ladderX, 2.85, z], [0, 0, ladderAngle]);
+    box(library, [0.13, 5.05, 0.13], mat.libraryTrim, [ladderX, 2.85, z], [0, 0, ladderAngle]);
   }
   for (let rung = 0; rung < 7; rung += 1) {
-    const y = 0.9 + rung * 0.69;
+    const y = 0.95 + rung * 0.64;
     const x = ladderX - Math.sin(ladderAngle) * (y - 2.85);
-    box(library, [0.1, 0.1, 1.52], mat.libraryWood, [x, y, ladderZ], [0, 0, ladderAngle]);
+    box(library, [0.08, 0.08, 1.52], mat.libraryWood, [x, y, ladderZ], [0, 0, ladderAngle]);
     cylinder(library, 0.055, 0.055, 0.08, mat.brass, [x + 0.08, y, ladderZ - 0.74], 10);
     cylinder(library, 0.055, 0.055, 0.08, mat.brass, [x + 0.08, y, ladderZ + 0.74], 10);
   }
