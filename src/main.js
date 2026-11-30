@@ -29,6 +29,10 @@ const mat = {
   evergreen: ['#203b2c', '#2b4934', '#3b5739', '#1d3328'].map((color) => (
     new THREE.MeshStandardMaterial({ color, roughness: 0.9 })
   )),
+  windowPine: ['#405943', '#50684b', '#607453', '#354b3a'].map((color) => (
+    new THREE.MeshStandardMaterial({ color, roughness: 0.95 })
+  )),
+  pineBark: new THREE.MeshStandardMaterial({ color: '#594431', roughness: 1 }),
   berry: new THREE.MeshStandardMaterial({ color: '#8b2631', roughness: 0.38 }),
   redRibbon: new THREE.MeshStandardMaterial({ color: '#922d3a', roughness: 0.42, side: THREE.DoubleSide }),
   blueRibbon: new THREE.MeshStandardMaterial({ color: '#7593a1', roughness: 0.48, side: THREE.DoubleSide }),
@@ -179,16 +183,53 @@ function addWindow(x) {
   });
   box(scene, [width, height, 0.06], outdoor, [x, 4.55, z + 0.14], [0, 0, 0], false);
   box(scene, [width - 0.14, height - 0.14, 0.035], glass, [x, 4.55, z + 0.08], [0, 0, 0], false);
-  const foliage = ['#566951', '#65765c', '#7b8268', '#4b5c48'];
-  for (let i = 0; i < 16; i += 1) {
-    const tree = new THREE.Mesh(
-      new THREE.ConeGeometry(0.32 + Math.random() * 0.27, 1.6 + Math.random() * 2.2, 7),
-      new THREE.MeshBasicMaterial({ color: foliage[i % foliage.length] }),
+  const trees = x < 0 ? [
+    [-1.42, 1.6, -0.04, 0.46],
+    [-1.08, 2.05, 0.08, 0.58],
+    [-0.68, 1.8, -0.12, 0.48],
+    [-0.25, 2.55, 0.02, 0.63],
+    [0.22, 1.95, -0.1, 0.51],
+    [0.66, 2.75, 0.06, 0.66],
+    [1.08, 2.15, -0.13, 0.55],
+    [1.43, 1.65, 0.03, 0.45],
+  ] : [
+    [-1.43, 1.9, -0.1, 0.48],
+    [-1.07, 1.55, 0.1, 0.42],
+    [-0.69, 2.35, -0.06, 0.59],
+    [-0.27, 1.7, 0.13, 0.46],
+    [0.18, 2.7, -0.12, 0.64],
+    [0.63, 1.92, 0.05, 0.49],
+    [1.04, 2.52, -0.08, 0.61],
+    [1.42, 1.62, 0.12, 0.44],
+  ];
+  trees.forEach(([offset, height, depth, width], index) => {
+    const tree = new THREE.Group();
+    tree.position.set(x + offset, 2.02, z + depth);
+    const trunkHeight = height * 0.72;
+    const trunk = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.035 * width, 0.065 * width, trunkHeight, 6),
+      mat.pineBark,
     );
-    tree.position.set(x - 1.6 + Math.random() * 3.2, 2.1 + Math.random() * 1.1, z + 0.02);
-    tree.castShadow = false;
+    trunk.position.y = trunkHeight / 2;
+    tree.add(trunk);
+
+    const crown = new THREE.Mesh(
+      new THREE.ConeGeometry(width * 0.72, height * 0.84, 9, 5),
+      mat.windowPine[index % mat.windowPine.length],
+    );
+    crown.position.y = height * 0.58;
+    crown.castShadow = true;
+    crown.receiveShadow = true;
+    tree.add(crown);
+
+    tree.traverse((part) => {
+      if (part.isMesh) {
+        part.castShadow = true;
+        part.receiveShadow = true;
+      }
+    });
     scene.add(tree);
-  }
+  });
   for (const edge of [-1, 1]) {
     box(scene, [0.18, height + 0.25, 0.18], mat.darkWood, [x + edge * width / 2, 4.55, z - 0.08]);
     box(scene, [0.07, height, 0.12], mat.darkWood, [x + edge * 1.13, 4.55, z - 0.14]);
