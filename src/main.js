@@ -753,8 +753,70 @@ function builtInLibrary() {
 
   // A framed mirror sits beside the cabinet, as in the reference.
   const mirrorZ = centerZ + width / 2 + 1.12;
+  const artCanvas = document.createElement('canvas');
+  artCanvas.width = 480;
+  artCanvas.height = 640;
+  const artContext = artCanvas.getContext('2d');
+  const sky = artContext.createLinearGradient(0, 0, 0, artCanvas.height);
+  sky.addColorStop(0, '#9eafb0');
+  sky.addColorStop(0.58, '#d8d2bb');
+  sky.addColorStop(1, '#eee3c9');
+  artContext.fillStyle = sky;
+  artContext.fillRect(0, 0, artCanvas.width, artCanvas.height);
+  artContext.fillStyle = '#f2d89a';
+  artContext.beginPath();
+  artContext.arc(345, 145, 52, 0, Math.PI * 2);
+  artContext.fill();
+  artContext.fillStyle = '#65766d';
+  artContext.beginPath();
+  artContext.moveTo(0, 430);
+  artContext.lineTo(145, 245);
+  artContext.lineTo(250, 430);
+  artContext.lineTo(340, 285);
+  artContext.lineTo(480, 450);
+  artContext.lineTo(480, 640);
+  artContext.lineTo(0, 640);
+  artContext.closePath();
+  artContext.fill();
+  artContext.fillStyle = '#b7c1af';
+  artContext.beginPath();
+  artContext.moveTo(0, 470);
+  artContext.lineTo(180, 335);
+  artContext.lineTo(300, 490);
+  artContext.lineTo(395, 390);
+  artContext.lineTo(480, 505);
+  artContext.lineTo(480, 640);
+  artContext.lineTo(0, 640);
+  artContext.closePath();
+  artContext.fill();
+  artContext.fillStyle = '#32483d';
+  for (const tree of [[75, 490, 34], [135, 515, 28], [390, 485, 38], [435, 525, 26]]) {
+    const [x, y, size] = tree;
+    artContext.fillRect(x - 3, y, 6, 48);
+    artContext.beginPath();
+    artContext.moveTo(x, y - size * 2.2);
+    artContext.lineTo(x - size, y + 8);
+    artContext.lineTo(x + size, y + 8);
+    artContext.closePath();
+    artContext.fill();
+    artContext.beginPath();
+    artContext.moveTo(x, y - size * 1.35);
+    artContext.lineTo(x - size * 0.78, y + size * 0.42);
+    artContext.lineTo(x + size * 0.78, y + size * 0.42);
+    artContext.closePath();
+    artContext.fill();
+  }
+  const artwork = new THREE.MeshStandardMaterial({
+    map: new THREE.CanvasTexture(artCanvas),
+    roughness: 0.58,
+  });
+  artwork.map.colorSpace = THREE.SRGBColorSpace;
   box(library, [0.2, 3.2, 1.72], mat.libraryTrim, [wallX + 0.02, 4.3, mirrorZ]);
-  box(library, [0.06, 2.82, 1.34], mat.mirrorGlass, [wallX + 0.14, 4.3, mirrorZ], [0, 0, 0], false);
+  box(library, [0.06, 2.82, 1.34], artwork, [wallX + 0.14, 4.3, mirrorZ], [0, 0, 0], false);
+  box(library, [0.035, 2.62, 0.025], mat.brass, [wallX + 0.18, 4.3, mirrorZ - 0.58], [0, 0, 0], false);
+  box(library, [0.035, 2.62, 0.025], mat.brass, [wallX + 0.18, 4.3, mirrorZ + 0.58], [0, 0, 0], false);
+  box(library, [0.035, 0.025, 1.18], mat.brass, [wallX + 0.18, 5.59, mirrorZ], [0, 0, 0], false);
+  box(library, [0.035, 0.025, 1.18], mat.brass, [wallX + 0.18, 3.01, mirrorZ], [0, 0, 0], false);
   box(library, [0.24, 0.13, 1.9], mat.libraryTrim, [wallX + 0.02, 5.94, mirrorZ]);
   box(library, [0.24, 0.13, 1.9], mat.libraryTrim, [wallX + 0.02, 2.66, mirrorZ]);
 
