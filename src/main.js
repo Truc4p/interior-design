@@ -398,23 +398,149 @@ function diningTable() {
   box(table, [5.55, 0.014, 0.56], mat.linen, [0, 1.68, 0.1]);
   box(table, [4.7, 0.018, 0.04], mat.brass, [0, 1.696, -0.12]);
 
-  const china = new THREE.MeshStandardMaterial({ color: '#f3efe5', roughness: 0.25 });
+  const china = new THREE.MeshStandardMaterial({ color: '#f3efe5', roughness: 0.2 });
+  const silverware = new THREE.MeshStandardMaterial({
+    color: '#c4c7c2',
+    roughness: 0.2,
+    metalness: 0.82,
+  });
+  const glassMaterial = new THREE.MeshPhysicalMaterial({
+    color: '#f6fff9',
+    roughness: 0.045,
+    metalness: 0,
+    transmission: 0.92,
+    thickness: 0.16,
+    ior: 1.48,
+    side: THREE.DoubleSide,
+  });
+  const chargerGeometry = new THREE.LatheGeometry([
+    new THREE.Vector2(0, 0),
+    new THREE.Vector2(0.43, 0),
+    new THREE.Vector2(0.48, 0.018),
+    new THREE.Vector2(0.49, 0.043),
+    new THREE.Vector2(0.475, 0.058),
+    new THREE.Vector2(0.43, 0.052),
+    new THREE.Vector2(0.37, 0.026),
+    new THREE.Vector2(0, 0.026),
+  ], 48);
+  const dinnerPlateGeometry = new THREE.LatheGeometry([
+    new THREE.Vector2(0, 0),
+    new THREE.Vector2(0.32, 0),
+    new THREE.Vector2(0.36, 0.01),
+    new THREE.Vector2(0.405, 0.045),
+    new THREE.Vector2(0.418, 0.066),
+    new THREE.Vector2(0.412, 0.077),
+    new THREE.Vector2(0.393, 0.075),
+    new THREE.Vector2(0.37, 0.044),
+    new THREE.Vector2(0.34, 0.025),
+    new THREE.Vector2(0, 0.025),
+  ], 48);
+  const saladPlateGeometry = dinnerPlateGeometry.clone();
+  saladPlateGeometry.scale(0.68, 0.68, 0.68);
+  const goldRimGeometry = new THREE.TorusGeometry(0.405, 0.009, 6, 48);
+  const saladRimGeometry = new THREE.TorusGeometry(0.275, 0.006, 6, 40);
+  const utensilHandleGeometry = new THREE.CylinderGeometry(0.02, 0.032, 0.34, 12);
+  const utensilNeckGeometry = new THREE.CylinderGeometry(0.018, 0.034, 0.12, 12);
+  const forkProngGeometry = new THREE.CylinderGeometry(0.008, 0.008, 0.18, 8);
+  const gobletGeometry = new THREE.LatheGeometry([
+    new THREE.Vector2(0, 0.008),
+    new THREE.Vector2(0.075, 0.008),
+    new THREE.Vector2(0.09, 0.018),
+    new THREE.Vector2(0.09, 0.032),
+    new THREE.Vector2(0.058, 0.04),
+    new THREE.Vector2(0.027, 0.07),
+    new THREE.Vector2(0.023, 0.1),
+    new THREE.Vector2(0.023, 0.255),
+    new THREE.Vector2(0.045, 0.27),
+    new THREE.Vector2(0.12, 0.3),
+    new THREE.Vector2(0.19, 0.35),
+    new THREE.Vector2(0.235, 0.43),
+    new THREE.Vector2(0.25, 0.53),
+    new THREE.Vector2(0.23, 0.62),
+    new THREE.Vector2(0.215, 0.64),
+    new THREE.Vector2(0.198, 0.63),
+    new THREE.Vector2(0.208, 0.54),
+    new THREE.Vector2(0.212, 0.45),
+    new THREE.Vector2(0.185, 0.38),
+    new THREE.Vector2(0.12, 0.34),
+    new THREE.Vector2(0.045, 0.32),
+    new THREE.Vector2(0.03, 0.3),
+    new THREE.Vector2(0, 0.3),
+  ], 32);
+
+  function addSpoon(x, z) {
+    const spoon = new THREE.Group();
+    spoon.position.set(x, 0, z);
+    spoon.rotation.y = z > 0 ? 0 : Math.PI;
+    const bowl = new THREE.Mesh(
+      new THREE.SphereGeometry(0.1, 20, 12),
+      silverware,
+    );
+    bowl.position.set(0, 1.698, -0.16);
+    bowl.scale.set(0.82, 0.26, 1.45);
+    spoon.add(bowl);
+    const handle = new THREE.Mesh(utensilHandleGeometry, silverware);
+    handle.position.set(0, 1.69, 0.16);
+    handle.rotation.x = Math.PI / 2;
+    spoon.add(handle);
+    table.add(spoon);
+  }
+
+  function addFork(x, z) {
+    const fork = new THREE.Group();
+    fork.position.set(x, 0, z);
+    fork.rotation.y = z > 0 ? 0 : Math.PI;
+    const handle = new THREE.Mesh(utensilHandleGeometry, silverware);
+    handle.position.set(0, 1.69, 0.14);
+    handle.rotation.x = Math.PI / 2;
+    fork.add(handle);
+    const neck = new THREE.Mesh(utensilNeckGeometry, silverware);
+    neck.position.set(0, 1.69, -0.055);
+    neck.rotation.x = Math.PI / 2;
+    fork.add(neck);
+    const crossbar = new THREE.Mesh(
+      new THREE.BoxGeometry(0.14, 0.018, 0.022),
+      silverware,
+    );
+    crossbar.position.set(0, 1.69, -0.11);
+    fork.add(crossbar);
+    for (let tine = 0; tine < 4; tine += 1) {
+      const prong = new THREE.Mesh(forkProngGeometry, silverware);
+      prong.position.set((tine - 1.5) * 0.038, 1.69, -0.2);
+      prong.rotation.x = Math.PI / 2;
+      fork.add(prong);
+    }
+    table.add(fork);
+  }
+
   for (const x of [-2.35, -0.8, 0.8, 2.35]) {
     for (const z of [-1.03, 1.03]) {
-      cylinder(table, 0.46, 0.49, 0.045, mat.brass, [x, 1.7, z], 32);
-      cylinder(table, 0.39, 0.42, 0.05, china, [x, 1.745, z], 32);
-      cylinder(table, 0.28, 0.3, 0.018, mat.brass, [x, 1.78, z], 32);
-      cylinder(table, 0.245, 0.26, 0.02, china, [x, 1.8, z], 32);
-      box(table, [0.045, 0.035, 0.38], mat.brass, [x - 0.59, 1.79, z]);
-      cylinder(table, 0.05, 0.05, 0.035, mat.brass, [x - 0.73, 1.79, z], 12);
-      const glass = new THREE.Mesh(
-        new THREE.SphereGeometry(0.12, 12, 10),
-        new THREE.MeshPhysicalMaterial({ color: '#dbe5dc', roughness: 0.1, transparent: true, opacity: 0.42 }),
-      );
-      glass.position.set(x + 0.36, 1.93, z + 0.14);
-      glass.scale.set(0.58, 1.35, 0.58);
-      table.add(glass);
-      cylinder(table, 0.13, 0.16, 0.035, mat.brass, [x + 0.36, 1.82, z + 0.14], 14);
+      const charger = new THREE.Mesh(chargerGeometry, mat.brass);
+      charger.position.set(x, 1.67, z);
+      table.add(charger);
+
+      const dinnerPlate = new THREE.Mesh(dinnerPlateGeometry, china);
+      dinnerPlate.position.set(x, 1.695, z);
+      table.add(dinnerPlate);
+      const goldRim = new THREE.Mesh(goldRimGeometry, mat.brass);
+      goldRim.position.set(x, 1.76, z);
+      goldRim.rotation.x = Math.PI / 2;
+      table.add(goldRim);
+
+      const saladPlate = new THREE.Mesh(saladPlateGeometry, china);
+      saladPlate.position.set(x, 1.72, z);
+      table.add(saladPlate);
+      const saladRim = new THREE.Mesh(saladRimGeometry, mat.brass);
+      saladRim.position.set(x, 1.772, z);
+      saladRim.rotation.x = Math.PI / 2;
+      table.add(saladRim);
+
+      addFork(x - 0.64, z);
+      addSpoon(x + 0.64, z);
+
+      const goblet = new THREE.Mesh(gobletGeometry, glassMaterial);
+      goblet.position.set(x + (z > 0 ? 0.58 : -0.58), 1.665, z + (z > 0 ? -0.29 : 0.29));
+      table.add(goblet);
     }
   }
 
