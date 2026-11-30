@@ -636,7 +636,16 @@ function consoleGallery() {
   gallery.position.set(7.15, 0, 0);
   scene.add(gallery);
 
-  // A small console gallery beside the dining room, like a formal entry.
+  // Shallow wall mouldings give the side gallery the same tailored finish as the reference.
+  for (const z of [-5.15, -2.1, 0.95]) {
+    for (const side of [-1, 1]) {
+      box(gallery, [0.07, 4.35, 0.07], mat.ivory, [2.62, 4.45, z + side * 1.36]);
+    }
+    for (const y of [2.28, 6.62]) {
+      box(gallery, [0.07, 0.07, 2.78], mat.ivory, [2.62, y, z]);
+    }
+  }
+
   box(gallery, [0.22, 0.18, 5.7], mat.walnut, [1.85, 1.18, -2.1]);
   box(gallery, [0.26, 0.12, 5.45], mat.brass, [1.82, 1.31, -2.1]);
   for (const z of [-4.55, 0.35]) {
@@ -644,43 +653,117 @@ function consoleGallery() {
   }
   box(gallery, [0.13, 0.13, 5.05], mat.darkWood, [1.9, 0.38, -2.1]);
 
-  // Upholstered ottomans in front of the console.
-  for (const z of [-3.15, -0.95]) {
-    box(gallery, [1.15, 0.55, 1.15], mat.upholstery, [0.15, 0.36, z], [0, 0.03, 0]);
-    box(gallery, [1.05, 0.12, 1.05], mat.linen, [0.15, 0.69, z]);
-    for (const x of [-0.34, 0.34]) {
-      for (const ottomanZ of [z - 0.38, z + 0.38]) {
-        cylinder(gallery, 0.055, 0.075, 0.28, mat.darkWood, [x + 0.15, 0.14, ottomanZ], 10);
+  const ottomanMaterial = new THREE.MeshStandardMaterial({ color: '#f3f0e9', roughness: 0.96 });
+  const throwMaterial = new THREE.MeshStandardMaterial({ color: '#7798b5', roughness: 0.94 });
+  for (const z of [-3.25, -0.9]) {
+    box(gallery, [1.18, 0.56, 1.2], ottomanMaterial, [0.12, 0.35, z]);
+    box(gallery, [1.22, 0.1, 1.24], mat.linen, [0.12, 0.68, z]);
+    box(gallery, [1.2, 0.06, 0.035], mat.ivory, [0.12, 0.7, z - 0.6], [0, 0, 0]);
+    for (const foldZ of [-0.38, 0, 0.38]) {
+      box(gallery, [0.025, 0.34, 0.018], mat.ivory, [0.7, 0.36, z + foldZ]);
+    }
+    for (const x of [-0.35, 0.59]) {
+      for (const ottomanZ of [z - 0.43, z + 0.43]) {
+        cylinder(gallery, 0.045, 0.06, 0.2, mat.libraryWood, [x, 0.12, ottomanZ], 10);
       }
     }
   }
 
-  // Matching brass lamps and a porcelain floral arrangement.
+  // A casually draped blue throw picks up the bow in the wall wreath.
+  box(gallery, [0.65, 0.035, 0.5], throwMaterial, [0.45, 0.76, -0.9]);
+  box(gallery, [0.09, 0.44, 0.5], throwMaterial, [0.78, 0.53, -0.9]);
+  for (let i = 0; i < 13; i += 1) {
+    const z = -1.12 + i * 0.037;
+    box(gallery, [0.025, 0.12, 0.012], throwMaterial, [0.83, 0.29, z]);
+  }
+
+  // Matching brass lamps with tapered linen shades.
   for (const z of [-4.25, 0.05]) {
     cylinder(gallery, 0.12, 0.18, 0.12, mat.brass, [1.72, 1.43, z], 18);
     cylinder(gallery, 0.045, 0.055, 0.86, mat.brass, [1.72, 1.88, z], 12);
-    cylinder(gallery, 0.19, 0.27, 0.7, mat.ivory, [1.72, 2.55, z], 20, true);
+    cylinder(gallery, 0.19, 0.29, 0.58, mat.ivory, [1.72, 2.62, z], 24);
+    cylinder(gallery, 0.19, 0.2, 0.035, mat.libraryTrim, [1.72, 2.32, z], 24);
+    sphere(gallery, 0.055, mat.brass, [1.72, 2.95, z], [1, 1, 1], 10);
   }
 
-  cylinder(gallery, 0.34, 0.48, 0.42, mat.limestone, [1.68, 1.61, -2.1], 18);
+  // A stoneware vase with airy white branches softens the console's left end.
+  cylinder(gallery, 0.25, 0.34, 0.42, mat.limestone, [1.68, 1.58, -3.42], 24);
+  cylinder(gallery, 0.13, 0.18, 0.12, mat.ivory, [1.68, 1.84, -3.42], 20);
   for (let i = 0; i < 7; i += 1) {
     const angle = (i / 7) * Math.PI * 2;
-    sphere(gallery, 0.07, mat.berry, [
-      1.68 + Math.cos(angle) * 0.29,
-      2.15 + Math.sin(i * 1.7) * 0.12,
-      -2.1 + Math.sin(angle) * 0.24,
-    ], [1, 1, 1], 10);
+    const x = 1.68 + Math.cos(angle) * 0.16;
+    const z = -3.42 + Math.sin(angle) * 0.16;
+    cylinder(gallery, 0.012, 0.018, 0.68 + (i % 3) * 0.08, mat.evergreen[2], [x, 2.18, z], 8);
+    sphere(gallery, 0.11, mat.ivory, [x + Math.cos(angle) * 0.12, 2.53 + (i % 3) * 0.04, z + Math.sin(angle) * 0.12], [0.55, 1.2, 0.55], 12);
+    sphere(gallery, 0.045, mat.brass, [x, 2.62 + (i % 3) * 0.04, z], [1, 1, 1], 8);
   }
 
-  // Framed winter print above the console.
-  box(gallery, [0.12, 3.25, 3.25], mat.darkWood, [1.58, 4.65, -2.1]);
-  box(gallery, [0.05, 2.82, 2.82], mat.ivory, [1.49, 4.65, -2.1]);
-  box(gallery, [0.035, 2.05, 2.05], mat.blueRibbon, [1.45, 4.65, -2.1]);
+  const landscapeCanvas = document.createElement('canvas');
+  landscapeCanvas.width = 480;
+  landscapeCanvas.height = 640;
+  const artContext = landscapeCanvas.getContext('2d');
+  const landscape = artContext.createLinearGradient(0, 0, 0, landscapeCanvas.height);
+  landscape.addColorStop(0, '#d6d3c5');
+  landscape.addColorStop(0.52, '#aeb7a7');
+  landscape.addColorStop(1, '#75816f');
+  artContext.fillStyle = landscape;
+  artContext.fillRect(0, 0, landscapeCanvas.width, landscapeCanvas.height);
+  artContext.fillStyle = 'rgba(239, 230, 205, 0.65)';
+  artContext.fillRect(0, 390, landscapeCanvas.width, 250);
+  artContext.fillStyle = 'rgba(84, 99, 82, 0.38)';
+  artContext.beginPath();
+  artContext.moveTo(0, 470);
+  artContext.lineTo(140, 370);
+  artContext.lineTo(290, 455);
+  artContext.lineTo(410, 350);
+  artContext.lineTo(480, 405);
+  artContext.lineTo(480, 640);
+  artContext.lineTo(0, 640);
+  artContext.closePath();
+  artContext.fill();
+  const landscapeMaterial = new THREE.MeshStandardMaterial({
+    map: new THREE.CanvasTexture(landscapeCanvas),
+    roughness: 0.74,
+  });
+  landscapeMaterial.map.colorSpace = THREE.SRGBColorSpace;
 
-  // Small stack of books and decorative objects.
-  box(gallery, [0.32, 0.08, 0.95], mat.ivory, [1.56, 1.42, -2.1]);
-  box(gallery, [0.28, 0.08, 0.82], mat.blueRibbon, [1.56, 1.51, -2.1]);
-  sphere(gallery, 0.13, mat.brass, [1.56, 1.68, -2.1], [1, 1.55, 1], 12);
+  // A dark antique frame and a blue-ribbon evergreen wreath anchor the vignette.
+  box(gallery, [0.16, 3.35, 3.35], mat.darkWood, [1.58, 4.72, -2.1]);
+  box(gallery, [0.07, 3.08, 3.08], mat.libraryTrim, [1.48, 4.72, -2.1]);
+  box(gallery, [0.035, 2.72, 2.72], mat.brass, [1.43, 4.72, -2.1]);
+  box(gallery, [0.025, 2.58, 2.58], landscapeMaterial, [1.405, 4.72, -2.1], [0, 0, 0], false);
+  const wreath = new THREE.Group();
+  wreath.position.set(1.37, 4.85, -2.1);
+  gallery.add(wreath);
+  for (let i = 0; i < 36; i += 1) {
+    const angle = (i / 36) * Math.PI * 2;
+    const y = Math.cos(angle) * 0.67;
+    const z = Math.sin(angle) * 0.67;
+    sphere(wreath, 0.12, mat.evergreen[i % mat.evergreen.length], [0, y, z], [0.5, 1.2, 0.72], 10);
+    if (i % 5 === 0) {
+      sphere(wreath, 0.065, mat.orange, [-0.05, y * 1.06, z * 1.06], [1, 1, 1], 10);
+    }
+  }
+  for (const side of [-1, 1]) {
+    sphere(wreath, 0.16, mat.blueRibbon, [-0.08, 0.88, side * 0.17], [0.65, 1.05, 1.45], 12);
+    box(wreath, [0.055, 0.68, 0.18], mat.blueRibbon, [-0.1, 0.32, side * 0.08], [side * 0.12, 0, side * -0.08]);
+  }
+  sphere(wreath, 0.12, mat.blueRibbon, [-0.12, 0.86, 0], [0.7, 0.85, 0.75], 12);
+
+  // Books, a keepsake box, a small portrait and glass vessels finish the tabletop.
+  box(gallery, [0.42, 0.07, 0.9], mat.ivory, [1.55, 1.43, -2.62]);
+  box(gallery, [0.38, 0.07, 0.82], mat.blueRibbon, [1.55, 1.51, -2.62]);
+  box(gallery, [0.34, 0.07, 0.78], mat.libraryTrim, [1.55, 1.59, -2.62]);
+  box(gallery, [0.52, 0.42, 0.78], mat.walnut, [1.61, 1.62, -1.55]);
+  box(gallery, [0.53, 0.04, 0.8], mat.darkWood, [1.61, 1.85, -1.55]);
+  box(gallery, [0.08, 0.72, 0.56], mat.libraryTrim, [1.53, 1.78, -0.55]);
+  box(gallery, [0.035, 0.55, 0.4], landscapeMaterial, [1.475, 1.78, -0.55], [0, 0, 0], false);
+  cylinder(gallery, 0.12, 0.18, 0.08, mat.brass, [1.58, 1.42, -0.02], 18);
+  cylinder(gallery, 0.07, 0.12, 0.36, mat.mirrorGlass, [1.58, 1.64, -0.02], 16);
+  sphere(gallery, 0.08, mat.ivory, [1.58, 1.91, -0.02], [0.8, 1.4, 0.8], 12);
+  cylinder(gallery, 0.13, 0.2, 0.06, mat.brass, [1.58, 1.41, 0.52], 18);
+  cylinder(gallery, 0.08, 0.13, 0.34, mat.mirrorGlass, [1.58, 1.61, 0.52], 16);
+  sphere(gallery, 0.1, mat.ivory, [1.58, 1.84, 0.52], [0.8, 1.3, 0.8], 12);
 }
 consoleGallery();
 
