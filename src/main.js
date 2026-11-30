@@ -356,18 +356,56 @@ function mantelGarland() {
     }
     if (i % 7 === 0) berries(x, y, -5.2, 3);
   }
-  for (const side of [-1, 1]) {
-    for (let i = 0; i <= 22; i += 1) {
-      const t = i / 22;
-      const y = THREE.MathUtils.lerp(3.9, 1.2, t);
-      leaf(side * 2.76, y, -5.35, side * 0.6, 0.8 + Math.random() * 0.35);
-      leaf(side * 2.9, y + 0.05, -5.28, -side * 0.65, 0.78 + Math.random() * 0.3);
-      if (i % 7 === 1) berries(side * 2.82, y, -5.15, 3);
-    }
-  }
   ribbonBow(0, 4.25, -5.12, mat.blueRibbon, 0.8);
 }
 mantelGarland();
+
+function fireplaceGreenery() {
+  const x = 3.55;
+  const z = -5.05;
+
+  cylinder(scene, 0.22, 0.28, 0.48, mat.ivory, [x, 0.58, z], 18);
+  cylinder(scene, 0.14, 0.22, 0.12, mat.ivory, [x, 0.88, z], 18);
+
+  const branches = [
+    { angle: -0.95, length: 1.35 },
+    { angle: -0.55, length: 1.55 },
+    { angle: -0.12, length: 1.42 },
+    { angle: 0.28, length: 1.58 },
+    { angle: 0.72, length: 1.32 },
+  ];
+
+  branches.forEach(({ angle, length }, branchIndex) => {
+    const stem = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.018, 0.025, length, 8),
+      mat.pineBark,
+    );
+    stem.position.set(
+      x - Math.sin(angle) * length * 0.42,
+      0.9 + length * 0.38,
+      z,
+    );
+    stem.rotation.z = angle;
+    stem.castShadow = true;
+    scene.add(stem);
+
+    for (let i = 0; i < 5; i += 1) {
+      const t = (i + 1) / 6;
+      const offsetY = t * length * 0.72;
+      const offsetX = -Math.sin(angle) * offsetY;
+      const side = i % 2 === 0 ? -1 : 1;
+      leaf(
+        x + offsetX + side * (0.16 + (i % 3) * 0.035),
+        1.02 + offsetY,
+        z + 0.03,
+        angle + side * 0.55,
+        0.72,
+        (branchIndex + i) % mat.evergreen.length,
+      );
+    }
+  });
+}
+fireplaceGreenery();
 
 function wreath() {
   const centerY = 5.55;
