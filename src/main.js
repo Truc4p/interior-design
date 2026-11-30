@@ -1043,14 +1043,15 @@ function builtInLibrary() {
     roughness: 0.58,
   });
   artwork.map.colorSpace = THREE.SRGBColorSpace;
-  box(library, [0.2, 3.2, 1.72], mat.libraryTrim, [wallX + 0.02, 4.3, artworkZ]);
-  box(library, [0.06, 2.82, 1.34], artwork, [wallX + 0.14, 4.3, artworkZ], [0, 0, 0], false);
-  box(library, [0.035, 2.62, 0.025], mat.brass, [wallX + 0.18, 4.3, artworkZ - 0.58], [0, 0, 0], false);
-  box(library, [0.035, 2.62, 0.025], mat.brass, [wallX + 0.18, 4.3, artworkZ + 0.58], [0, 0, 0], false);
-  box(library, [0.035, 0.025, 1.18], mat.brass, [wallX + 0.18, 5.59, artworkZ], [0, 0, 0], false);
-  box(library, [0.035, 0.025, 1.18], mat.brass, [wallX + 0.18, 3.01, artworkZ], [0, 0, 0], false);
-  box(library, [0.24, 0.13, 1.9], mat.libraryTrim, [wallX + 0.02, 5.94, artworkZ]);
-  box(library, [0.24, 0.13, 1.9], mat.libraryTrim, [wallX + 0.02, 2.66, artworkZ]);
+  const artX = wallX - 0.14;
+  box(library, [0.2, 3.2, 1.72], mat.libraryTrim, [artX, 4.3, artworkZ]);
+  box(library, [0.06, 2.82, 1.34], artwork, [artX + 0.12, 4.3, artworkZ], [0, 0, 0], false);
+  box(library, [0.035, 2.62, 0.025], mat.brass, [artX + 0.16, 4.3, artworkZ - 0.58], [0, 0, 0], false);
+  box(library, [0.035, 2.62, 0.025], mat.brass, [artX + 0.16, 4.3, artworkZ + 0.58], [0, 0, 0], false);
+  box(library, [0.035, 0.025, 1.18], mat.brass, [artX + 0.16, 5.59, artworkZ], [0, 0, 0], false);
+  box(library, [0.035, 0.025, 1.18], mat.brass, [artX + 0.16, 3.01, artworkZ], [0, 0, 0], false);
+  box(library, [0.24, 0.13, 1.9], mat.libraryTrim, [artX, 5.94, artworkZ]);
+  box(library, [0.24, 0.13, 1.9], mat.libraryTrim, [artX, 2.66, artworkZ]);
 
   // Leaning timber rails and brass rungs form a movable library ladder.
   const ladderX = wallX + 1.08;
