@@ -505,20 +505,6 @@ function chandelier() {
 }
 chandelier();
 
-function wallCandles() {
-  for (const x of [-3.35, 3.35]) {
-    const z = -5.98;
-    box(scene, [0.32, 0.5, 0.12], mat.brass, [x, 3.1, z]);
-    cylinder(scene, 0.035, 0.04, 0.24, mat.brass, [x, 3.37, z - 0.1], 10);
-    sphere(scene, 0.12, mat.candle, [x, 3.59, z - 0.1], [0.65, 1.35, 0.65], 10);
-    sphere(scene, 0.05, mat.fire, [x, 3.79, z - 0.1], [0.65, 1.3, 0.65], 8);
-    const glow = new THREE.PointLight('#ffd18c', 0.7, 4);
-    glow.position.set(x, 3.67, z - 0.25);
-    scene.add(glow);
-  }
-}
-wallCandles();
-
 const views = [
   { position: new THREE.Vector3(0, 6.25, 15.8), target: new THREE.Vector3(0, 3.15, -0.7), label: 'The dining room' },
   { position: new THREE.Vector3(1.2, 5.3, 5.8), target: new THREE.Vector3(0, 3.4, -5.2), label: 'Evergreen by the firelight' },
