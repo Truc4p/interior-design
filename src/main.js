@@ -169,7 +169,6 @@ scene.add(floor);
 box(scene, [20, 9.5, 0.36], mat.wall, [0, 4.75, -7]);
 box(scene, [0.36, 9.5, 20.5], mat.wall, [-10, 4.75, 3.25]);
 box(scene, [0.36, 9.5, 20.5], mat.wall, [10, 4.75, 3.25]);
-box(scene, [20.3, 0.26, 0.42], mat.ivory, [0, 8.95, -6.78]);
 box(scene, [20.3, 0.28, 0.42], mat.ivory, [0, 0.14, -6.78]);
 box(scene, [0.42, 0.28, 20.5], mat.ivory, [-9.78, 0.14, 3.25]);
 box(scene, [0.42, 0.28, 20.5], mat.ivory, [9.78, 0.14, 3.25]);
