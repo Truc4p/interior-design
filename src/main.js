@@ -9,7 +9,7 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.13;
-renderer.shadowMap.enabled = true;
+renderer.shadowMap.enabled = false;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
@@ -47,17 +47,19 @@ const mat = {
   flameCore: new THREE.MeshBasicMaterial({ color: '#ffd27a', side: THREE.DoubleSide, toneMapped: false }),
 };
 
-const hemi = new THREE.HemisphereLight('#fff5e3', '#655441', 1.9);
+const hemi = new THREE.HemisphereLight('#fff5e3', '#655441', 2.1);
 scene.add(hemi);
-const daylight = new THREE.DirectionalLight('#fff0d6', 2.6);
+const daylight = new THREE.DirectionalLight('#fff0d6', 2.3);
 daylight.position.set(0, 12, 12);
-daylight.castShadow = true;
-daylight.shadow.mapSize.set(1024, 1024);
-daylight.shadow.camera.left = -12;
-daylight.shadow.camera.right = 12;
-daylight.shadow.camera.top = 12;
-daylight.shadow.camera.bottom = -8;
 scene.add(daylight);
+
+for (const x of [-6, -2, 2, 6]) {
+  for (const z of [-2.5, 3.5]) {
+    const fill = new THREE.PointLight('#fff0d6', 0.65, 9, 2);
+    fill.position.set(x, 8.25, z);
+    scene.add(fill);
+  }
+}
 
 const fireLight = new THREE.PointLight('#ff8c43', 10, 14, 1.7);
 fireLight.position.set(0, 1.8, -4.7);
@@ -733,8 +735,8 @@ function chandelier() {
     cylinder(group, 0.018, 0.018, drop, mat.brass, [x, -drop / 2 + 0.05, z], 8);
     cylinder(group, 0.025, 0.025, 0.14, mat.brass, [x, -drop - 0.02, z], 8);
     const globe = new THREE.MeshStandardMaterial({ color: '#fff3d8', emissive: '#ffdda2', emissiveIntensity: 0.92, roughness: 0.18 });
-    sphere(group, 0.15, globe, [x, -drop - 0.18, z], [1, 1.55, 1], 16);
-    const glow = new THREE.PointLight('#ffdda7', 0.22, 3.2, 2);
+    sphere(group, 0.085, globe, [x, -drop - 0.18, z], [1, 1.2, 1], 16);
+    const glow = new THREE.PointLight('#ffdda7', 0.32, 4, 2);
     glow.position.set(x, -drop - 0.2, z);
     group.add(glow);
   }
@@ -965,6 +967,15 @@ function builtInLibrary() {
   for (let row = 0; row < 3; row += 1) {
     const y = 2.55 + row * 1.28;
     box(library, [0.32, 0.1, width - 0.32], mat.libraryTrim, [wallX + 0.2, y, centerZ]);
+    const shelfLight = new THREE.PointLight('#ffe5bd', 0.85, 6, 2);
+    shelfLight.position.set(wallX + 0.8, y + 0.58, centerZ);
+    library.add(shelfLight);
+    const shelfStrip = new THREE.Mesh(
+      new THREE.BoxGeometry(0.025, 0.025, width - 0.55),
+      new THREE.MeshBasicMaterial({ color: '#ffe5bd', toneMapped: false }),
+    );
+    shelfStrip.position.set(wallX + 0.38, y + 1.2, centerZ);
+    library.add(shelfStrip);
     for (let book = 0; book < 12; book += 1) {
       const bookHeight = 0.52 + ((book + row) % 3) * 0.1;
       const bookWidth = 0.12 + ((book * 2 + row) % 3) * 0.035;
