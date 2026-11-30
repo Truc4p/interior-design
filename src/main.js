@@ -168,9 +168,9 @@ box(scene, [20, 9.5, 0.36], mat.wall, [0, 4.75, -7]);
 box(scene, [0.36, 9.5, 20.5], mat.wall, [-10, 4.75, 3.25]);
 box(scene, [0.36, 9.5, 20.5], mat.wall, [10, 4.75, 3.25]);
 box(scene, [20.3, 0.26, 0.42], mat.ivory, [0, 8.95, -6.78]);
-box(scene, [20.3, 0.28, 0.42], mat.ivory, [0, 0.5, -6.78]);
-box(scene, [0.42, 0.28, 13.5], mat.ivory, [-9.78, 0.5, -0.25]);
-box(scene, [0.42, 0.28, 13.5], mat.ivory, [9.78, 0.5, -0.25]);
+box(scene, [20.3, 0.28, 0.42], mat.ivory, [0, 0.14, -6.78]);
+box(scene, [0.42, 0.28, 20.5], mat.ivory, [-9.78, 0.14, 3.25]);
+box(scene, [0.42, 0.28, 20.5], mat.ivory, [9.78, 0.14, 3.25]);
 
 function addWindow(x) {
   const z = -6.76;
@@ -256,8 +256,8 @@ wallPanel(3.2, 2.7);
 
 function addFireplace() {
   const z = -6.15;
-  box(scene, [5.15, 7.45, 0.72], mat.limestone, [0, 4.25, z - 0.18]);
-  box(scene, [4.5, 3.5, 0.76], mat.limestone, [0, 2.08, z + 0.12]);
+  box(scene, [5.15, 7.98, 0.72], mat.limestone, [0, 3.99, z - 0.18]);
+  box(scene, [4.5, 3.83, 0.76], mat.limestone, [0, 1.915, z + 0.12]);
   box(scene, [2.7, 1.95, 0.13], mat.darkWood, [0, 1.48, z + 0.4]);
   box(scene, [3, 0.15, 0.26], mat.ivory, [0, 2.49, z + 0.38]);
   box(scene, [3.15, 0.16, 0.3], mat.ivory, [0, 0.48, z + 0.4]);
@@ -265,7 +265,7 @@ function addFireplace() {
   box(scene, [0.17, 1.95, 0.27], mat.ivory, [1.5, 1.48, z + 0.38]);
   box(scene, [5.15, 0.22, 0.88], mat.darkWood, [0, 3.82, z + 0.12]);
   box(scene, [4.95, 0.08, 0.62], mat.brass, [0, 3.67, z + 0.24]);
-  box(scene, [2.3, 0.14, 0.8], mat.limestone, [0, 0.3, z + 0.64]);
+  box(scene, [2.3, 0.3, 0.8], mat.limestone, [0, 0.15, z + 0.64]);
   for (const x of [-0.74, 0.74]) {
     cylinder(scene, 0.06, 0.08, 1.18, mat.darkWood, [x, 0.75, z + 0.86], 10);
   }
