@@ -721,7 +721,7 @@ for (const x of [-2.55, -0.85, 0.85, 2.55]) {
 
 function chandelier() {
   const group = new THREE.Group();
-  group.position.set(0, 7.15, 0.3);
+  group.position.set(0, 8.34, 0.3);
   scene.add(group);
   cylinder(group, 0.035, 0.035, 1.15, mat.brass, [0, 0.58, 0], 10);
   cylinder(group, 0.055, 0.055, 0.42, mat.brass, [0, 0.02, 0], 12);
