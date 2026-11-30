@@ -22,7 +22,7 @@ const clock = new THREE.Clock();
 const mat = {
   wall: new THREE.MeshStandardMaterial({ color: '#e8e1d4', roughness: 0.92 }),
   ivory: new THREE.MeshStandardMaterial({ color: '#f0e9dd', roughness: 0.75 }),
-  limestone: new THREE.MeshStandardMaterial({ color: '#c9baa1', roughness: 0.9 }),
+  limestone: new THREE.MeshStandardMaterial({ color: '#cfc2a9', roughness: 0.88 }),
   walnut: new THREE.MeshStandardMaterial({ color: '#61442f', roughness: 0.38 }),
   darkWood: new THREE.MeshStandardMaterial({ color: '#33241a', roughness: 0.42 }),
   brass: new THREE.MeshStandardMaterial({ color: '#b28b50', roughness: 0.27, metalness: 0.7 }),
@@ -99,7 +99,7 @@ function checkerTexture() {
   for (let x = 0; x < 8; x += 1) {
     for (let y = 0; y < 8; y += 1) {
       if ((x + y) % 2 === 0) continue;
-      context.fillStyle = '#4a4941';
+      context.fillStyle = '#cfcabc';
       context.fillRect(x * tile, y * tile, tile, tile);
     }
   }
@@ -111,6 +111,42 @@ function checkerTexture() {
   texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
   return texture;
 }
+
+function limestoneTexture() {
+  const size = 512;
+  const image = document.createElement('canvas');
+  image.width = size;
+  image.height = size;
+  const context = image.getContext('2d');
+  context.fillStyle = '#d1c5ad';
+  context.fillRect(0, 0, size, size);
+  const blockHeight = 32;
+  for (let y = 0; y < size; y += blockHeight) {
+    const offset = (y / blockHeight) % 2 === 0 ? 0 : 42;
+    for (let x = -offset; x < size; x += 84) {
+      const shade = 205 + Math.floor(Math.random() * 18);
+      context.fillStyle = `rgb(${shade}, ${shade - 8}, ${shade - 22})`;
+      context.fillRect(x + 1, y + 1, 82, blockHeight - 2);
+    }
+  }
+  context.strokeStyle = 'rgba(116, 103, 82, 0.18)';
+  context.lineWidth = 1;
+  for (let y = 0; y <= size; y += blockHeight) {
+    context.beginPath();
+    context.moveTo(0, y);
+    context.lineTo(size, y);
+    context.stroke();
+  }
+  const texture = new THREE.CanvasTexture(image);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(2.1, 3.8);
+  texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return texture;
+}
+mat.limestone.map = limestoneTexture();
+mat.limestone.needsUpdate = true;
 
 const floor = new THREE.Mesh(
   new THREE.PlaneGeometry(19, 19),
@@ -154,12 +190,12 @@ function addWindow(x) {
     scene.add(tree);
   }
   for (const edge of [-1, 1]) {
-    box(scene, [0.15, height + 0.25, 0.16], mat.ivory, [x + edge * width / 2, 4.55, z - 0.08]);
-    box(scene, [0.055, height, 0.1], mat.brass, [x + edge * 1.13, 4.55, z - 0.14]);
+    box(scene, [0.18, height + 0.25, 0.18], mat.darkWood, [x + edge * width / 2, 4.55, z - 0.08]);
+    box(scene, [0.07, height, 0.12], mat.darkWood, [x + edge * 1.13, 4.55, z - 0.14]);
   }
-  for (const y of [2.0, 7.1]) box(scene, [width + 0.24, 0.16, 0.22], mat.ivory, [x, y, z - 0.08]);
-  box(scene, [0.11, height, 0.12], mat.ivory, [x, 4.55, z - 0.16]);
-  box(scene, [width + 0.48, 0.18, 0.35], mat.ivory, [x, 1.97, z - 0.13]);
+  for (const y of [2.0, 7.1]) box(scene, [width + 0.24, 0.18, 0.24], mat.darkWood, [x, y, z - 0.08]);
+  box(scene, [0.13, height, 0.14], mat.darkWood, [x, 4.55, z - 0.16]);
+  box(scene, [width + 0.48, 0.2, 0.38], mat.ivory, [x, 1.97, z - 0.13]);
 }
 addWindow(-5.4);
 addWindow(5.4);
@@ -176,7 +212,8 @@ wallPanel(3.2, 2.7);
 
 function addFireplace() {
   const z = -6.15;
-  box(scene, [4.5, 3.5, 0.72], mat.limestone, [0, 2.08, z]);
+  box(scene, [5.15, 7.45, 0.72], mat.limestone, [0, 4.25, z - 0.18]);
+  box(scene, [4.5, 3.5, 0.76], mat.limestone, [0, 2.08, z + 0.12]);
   box(scene, [2.7, 1.95, 0.13], mat.darkWood, [0, 1.48, z + 0.4]);
   box(scene, [3, 0.15, 0.26], mat.ivory, [0, 2.49, z + 0.38]);
   box(scene, [3.15, 0.16, 0.3], mat.ivory, [0, 0.48, z + 0.4]);
@@ -402,27 +439,25 @@ for (const x of [-2.55, -0.85, 0.85, 2.55]) {
 
 function chandelier() {
   const group = new THREE.Group();
-  group.position.set(0, 6.25, 0.3);
+  group.position.set(0, 7.15, 0.3);
   scene.add(group);
-  cylinder(group, 0.035, 0.035, 1.55, mat.brass, [0, 0.76, 0], 10);
-  sphere(group, 0.1, mat.brass, [0, 0.02, 0], [1, 0.6, 1], 12);
-  for (let i = 0; i < 8; i += 1) {
-    const angle = (i / 8) * Math.PI * 2;
-    const x = Math.cos(angle) * 0.88;
-    const z = Math.sin(angle) * 0.88;
-    const curl = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.03, 8, 24, Math.PI * 0.9), mat.brass);
-    curl.position.set(x * 0.47, 0.1, z * 0.47);
-    curl.rotation.x = Math.PI / 2;
-    curl.rotation.z = angle;
-    group.add(curl);
-    cylinder(group, 0.03, 0.04, 0.31, mat.brass, [x, 0.22, z], 10);
+  cylinder(group, 0.035, 0.035, 1.15, mat.brass, [0, 0.58, 0], 10);
+  cylinder(group, 0.055, 0.055, 0.42, mat.brass, [0, 0.02, 0], 12);
+  for (let i = 0; i < 12; i += 1) {
+    const angle = (i / 12) * Math.PI * 2;
+    const radius = i % 2 === 0 ? 1.05 : 0.62;
+    const x = Math.cos(angle) * radius;
+    const z = Math.sin(angle) * radius;
+    const drop = i % 2 === 0 ? 0.72 : 0.42;
+    cylinder(group, 0.018, 0.018, drop, mat.brass, [x, -drop / 2 + 0.05, z], 8);
+    cylinder(group, 0.025, 0.025, 0.14, mat.brass, [x, -drop - 0.02, z], 8);
     const globe = new THREE.MeshStandardMaterial({ color: '#fff3d8', emissive: '#ffdda2', emissiveIntensity: 0.92, roughness: 0.18 });
-    sphere(group, 0.19, globe, [x, 0.46, z], [1, 1, 1], 16);
-    const glow = new THREE.PointLight('#ffdda7', 0.28, 3.5, 2);
-    glow.position.set(x, 0.5, z);
+    sphere(group, 0.15, globe, [x, -drop - 0.18, z], [1, 1.55, 1], 16);
+    const glow = new THREE.PointLight('#ffdda7', 0.22, 3.2, 2);
+    glow.position.set(x, -drop - 0.2, z);
     group.add(glow);
   }
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.17, 0.035, 8, 48), mat.brass);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.025, 8, 48), mat.brass);
   ring.position.y = 0.02;
   ring.rotation.x = Math.PI / 2;
   group.add(ring);
@@ -444,7 +479,7 @@ function wallCandles() {
 wallCandles();
 
 const views = [
-  { position: new THREE.Vector3(10, 7.6, 15.6), target: new THREE.Vector3(0, 3.1, -0.2), label: 'The dining room' },
+  { position: new THREE.Vector3(0, 6.25, 15.8), target: new THREE.Vector3(0, 3.15, -0.7), label: 'The dining room' },
   { position: new THREE.Vector3(1.2, 5.3, 5.8), target: new THREE.Vector3(0, 3.4, -5.2), label: 'Evergreen by the firelight' },
   { position: new THREE.Vector3(-8.8, 6.2, 12.5), target: new THREE.Vector3(0, 3, -0.5), label: 'A table set for the season' },
 ];

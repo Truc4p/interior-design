@@ -20,9 +20,9 @@ button { font: inherit; }
   z-index: 1;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(28, 27, 24, 0.55), rgba(28, 27, 24, 0.1) 47%, transparent 76%),
-    linear-gradient(0deg, rgba(27, 26, 22, 0.53), transparent 22%),
-    linear-gradient(180deg, rgba(27, 26, 22, 0.3), transparent 22%);
+    linear-gradient(90deg, rgba(28, 27, 24, 0.32), rgba(28, 27, 24, 0.05) 38%, transparent 70%),
+    linear-gradient(0deg, rgba(27, 26, 22, 0.32), transparent 18%),
+    linear-gradient(180deg, rgba(27, 26, 22, 0.14), transparent 18%);
 }
 
 .masthead, .intro, .caption, .footer, .loading { position: absolute; z-index: 2; }
