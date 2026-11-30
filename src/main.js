@@ -25,6 +25,9 @@ const mat = {
   limestone: new THREE.MeshStandardMaterial({ color: '#cfc2a9', roughness: 0.88 }),
   walnut: new THREE.MeshStandardMaterial({ color: '#61442f', roughness: 0.38 }),
   darkWood: new THREE.MeshStandardMaterial({ color: '#33241a', roughness: 0.42 }),
+  libraryWood: new THREE.MeshStandardMaterial({ color: '#c6a579', roughness: 0.72 }),
+  libraryTrim: new THREE.MeshStandardMaterial({ color: '#dfc59c', roughness: 0.64 }),
+  mirrorGlass: new THREE.MeshStandardMaterial({ color: '#34483b', roughness: 0.14, metalness: 0.2 }),
   brass: new THREE.MeshStandardMaterial({ color: '#b28b50', roughness: 0.27, metalness: 0.7 }),
   evergreen: ['#203b2c', '#2b4934', '#3b5739', '#1d3328'].map((color) => (
     new THREE.MeshStandardMaterial({ color, roughness: 0.9 })
@@ -681,11 +684,75 @@ function consoleGallery() {
 }
 consoleGallery();
 
+function builtInLibrary() {
+  const library = new THREE.Group();
+  library.position.set(0, 0, 0);
+  scene.add(library);
+
+  const wallX = -9.58;
+  const centerZ = -1.2;
+  const width = 5.7;
+  const height = 6.55;
+
+  box(library, [0.3, height, width], mat.libraryWood, [wallX, 3.62, centerZ]);
+  box(library, [0.08, height - 0.22, width - 0.24], mat.darkWood, [wallX + 0.17, 3.62, centerZ], [0, 0, 0], false);
+  box(library, [0.42, 0.18, width + 0.32], mat.libraryTrim, [wallX + 0.02, 6.94, centerZ]);
+  box(library, [0.42, 0.14, width + 0.18], mat.libraryTrim, [wallX + 0.02, 0.42, centerZ]);
+  for (const z of [centerZ - width / 2, centerZ + width / 2]) {
+    box(library, [0.5, height, 0.2], mat.libraryTrim, [wallX + 0.02, 3.62, z]);
+  }
+  for (let row = 0; row < 5; row += 1) {
+    const y = 1.25 + row * 1.16;
+    box(library, [0.58, 0.12, width - 0.28], mat.libraryWood, [wallX + 0.18, y, centerZ]);
+    box(library, [0.06, 0.92, 0.06], mat.brass, [wallX + 0.5, y + 0.51, centerZ - width / 2 + 0.18], [0, 0, 0], false);
+    for (let book = 0; book < 8; book += 1) {
+      const bookHeight = 0.46 + ((book + row) % 3) * 0.12;
+      const bookWidth = 0.16 + ((book * 2 + row) % 3) * 0.035;
+      const bookZ = centerZ - width / 2 + 0.38 + book * 0.3;
+      box(
+        library,
+        [0.26, bookHeight, bookWidth],
+        [mat.walnut, mat.libraryTrim, mat.blueRibbon, mat.darkWood][(book + row) % 4],
+        [wallX + 0.52, y + 0.08 + bookHeight / 2, bookZ],
+        [0, (book % 2 === 0 ? -1 : 1) * 0.025, 0],
+      );
+    }
+  }
+
+  // A narrow mirror echoes the reference image beside the bookcase.
+  const mirrorZ = centerZ + width / 2 + 1.05;
+  box(library, [0.2, 3.2, 1.72], mat.libraryTrim, [wallX + 0.02, 4.3, mirrorZ]);
+  box(library, [0.06, 2.82, 1.34], mat.mirrorGlass, [wallX + 0.14, 4.3, mirrorZ], [0, 0, 0], false);
+  box(library, [0.24, 0.13, 1.9], mat.libraryTrim, [wallX + 0.02, 5.94, mirrorZ]);
+  box(library, [0.24, 0.13, 1.9], mat.libraryTrim, [wallX + 0.02, 2.66, mirrorZ]);
+
+  // Leaning timber rails and brass rungs form a movable library ladder.
+  const ladderX = wallX + 1.08;
+  const ladderZ = centerZ - 0.15;
+  const ladderAngle = 0.16;
+  for (const z of [ladderZ - 0.74, ladderZ + 0.74]) {
+    box(library, [0.14, 5.4, 0.14], mat.libraryTrim, [ladderX, 2.85, z], [0, 0, ladderAngle]);
+  }
+  for (let rung = 0; rung < 7; rung += 1) {
+    const y = 0.9 + rung * 0.69;
+    const x = ladderX - Math.sin(ladderAngle) * (y - 2.85);
+    box(library, [0.1, 0.1, 1.52], mat.libraryWood, [x, y, ladderZ], [0, 0, ladderAngle]);
+    cylinder(library, 0.055, 0.055, 0.08, mat.brass, [x + 0.08, y, ladderZ - 0.74], 10);
+    cylinder(library, 0.055, 0.055, 0.08, mat.brass, [x + 0.08, y, ladderZ + 0.74], 10);
+  }
+  for (let i = 0; i <= 25; i += 1) {
+    const t = i / 25;
+    leaf(wallX + 0.45, 6.93 + Math.sin(t * Math.PI) * 0.18, centerZ - width / 2 + t * (width + 0.35), 0.8 - t * 1.5, 0.72 + (i % 3) * 0.08, i % 4);
+  }
+}
+builtInLibrary();
+
 const views = [
   { position: new THREE.Vector3(0, 6.25, 15.8), target: new THREE.Vector3(0, 3.15, -0.7), label: 'The dining room' },
   { position: new THREE.Vector3(1.2, 5.3, 5.8), target: new THREE.Vector3(0, 3.4, -5.2), label: 'Evergreen by the firelight' },
   { position: new THREE.Vector3(-8.8, 6.2, 12.5), target: new THREE.Vector3(0, 3, -0.5), label: 'A table set for the season' },
   { position: new THREE.Vector3(8.8, 5.1, 7.8), target: new THREE.Vector3(8.9, 3.1, -2.1), label: 'The console gallery' },
+  { position: new THREE.Vector3(-2.8, 5.1, 6.8), target: new THREE.Vector3(-8.9, 3.45, -0.7), label: 'The library ladder' },
 ];
 let viewIndex = 0;
 let desiredPosition = views[0].position.clone();
