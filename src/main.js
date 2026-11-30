@@ -752,7 +752,7 @@ function builtInLibrary() {
   }
 
   // A framed mirror sits beside the cabinet, as in the reference.
-  const mirrorZ = centerZ + width / 2 + 1.12;
+  const artworkZ = centerZ + width / 2 + 1.55;
   const artCanvas = document.createElement('canvas');
   artCanvas.width = 480;
   artCanvas.height = 640;
@@ -811,14 +811,14 @@ function builtInLibrary() {
     roughness: 0.58,
   });
   artwork.map.colorSpace = THREE.SRGBColorSpace;
-  box(library, [0.2, 3.2, 1.72], mat.libraryTrim, [wallX + 0.02, 4.3, mirrorZ]);
-  box(library, [0.06, 2.82, 1.34], artwork, [wallX + 0.14, 4.3, mirrorZ], [0, 0, 0], false);
-  box(library, [0.035, 2.62, 0.025], mat.brass, [wallX + 0.18, 4.3, mirrorZ - 0.58], [0, 0, 0], false);
-  box(library, [0.035, 2.62, 0.025], mat.brass, [wallX + 0.18, 4.3, mirrorZ + 0.58], [0, 0, 0], false);
-  box(library, [0.035, 0.025, 1.18], mat.brass, [wallX + 0.18, 5.59, mirrorZ], [0, 0, 0], false);
-  box(library, [0.035, 0.025, 1.18], mat.brass, [wallX + 0.18, 3.01, mirrorZ], [0, 0, 0], false);
-  box(library, [0.24, 0.13, 1.9], mat.libraryTrim, [wallX + 0.02, 5.94, mirrorZ]);
-  box(library, [0.24, 0.13, 1.9], mat.libraryTrim, [wallX + 0.02, 2.66, mirrorZ]);
+  box(library, [0.2, 3.2, 1.72], mat.libraryTrim, [wallX + 0.02, 4.3, artworkZ]);
+  box(library, [0.06, 2.82, 1.34], artwork, [wallX + 0.14, 4.3, artworkZ], [0, 0, 0], false);
+  box(library, [0.035, 2.62, 0.025], mat.brass, [wallX + 0.18, 4.3, artworkZ - 0.58], [0, 0, 0], false);
+  box(library, [0.035, 2.62, 0.025], mat.brass, [wallX + 0.18, 4.3, artworkZ + 0.58], [0, 0, 0], false);
+  box(library, [0.035, 0.025, 1.18], mat.brass, [wallX + 0.18, 5.59, artworkZ], [0, 0, 0], false);
+  box(library, [0.035, 0.025, 1.18], mat.brass, [wallX + 0.18, 3.01, artworkZ], [0, 0, 0], false);
+  box(library, [0.24, 0.13, 1.9], mat.libraryTrim, [wallX + 0.02, 5.94, artworkZ]);
+  box(library, [0.24, 0.13, 1.9], mat.libraryTrim, [wallX + 0.02, 2.66, artworkZ]);
 
   // Leaning timber rails and brass rungs form a movable library ladder.
   const ladderX = wallX + 1.08;
