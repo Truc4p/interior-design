@@ -231,11 +231,11 @@ function addWindow(x) {
   });
   box(scene, [width - 0.14, height - 0.14, 0.035], glass, [x, 4.55, z + 0.14], [0, 0, 0], false);
   for (const edge of [-1, 1]) {
-    box(scene, [0.18, height + 0.25, 0.18], mat.darkWood, [x + edge * width / 2, 4.55, z + 0.32]);
+    box(scene, [0.18, height + 0.25, 0.18], mat.ivory, [x + edge * width / 2, 4.55, z + 0.32]);
   }
-  for (const y of [2.0, 7.1]) box(scene, [width + 0.24, 0.18, 0.24], mat.darkWood, [x, y, z + 0.32]);
-  box(scene, [0.09, height, 0.14], mat.darkWood, [x, 4.55, z + 0.32]);
-  box(scene, [width, 0.09, 0.14], mat.darkWood, [x, 4.55, z + 0.32]);
+  for (const y of [2.0, 7.1]) box(scene, [width + 0.24, 0.18, 0.24], mat.ivory, [x, y, z + 0.32]);
+  box(scene, [0.09, height, 0.14], mat.ivory, [x, 4.55, z + 0.32]);
+  box(scene, [width, 0.09, 0.14], mat.ivory, [x, 4.55, z + 0.32]);
   box(scene, [width + 0.48, 0.2, 0.38], mat.ivory, [x, 1.97, z + 0.32]);
 }
 addWindow(-5.4);
