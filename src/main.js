@@ -156,18 +156,18 @@ mat.limestone.map = limestoneTexture();
 mat.limestone.needsUpdate = true;
 
 const floor = new THREE.Mesh(
-  new THREE.PlaneGeometry(19, 19),
+  new THREE.PlaneGeometry(20, 26),
   new THREE.MeshStandardMaterial({ map: checkerTexture(), roughness: 0.65 }),
 );
 floor.rotation.x = -Math.PI / 2;
-floor.position.y = 0.01;
+floor.position.set(0, 0.01, 3.2);
 floor.receiveShadow = true;
 scene.add(floor);
 
-box(scene, [20, 8.5, 0.36], mat.wall, [0, 4.25, -7]);
-box(scene, [0.36, 8.5, 13.5], mat.wall, [-10, 4.25, -0.25]);
-box(scene, [0.36, 8.5, 13.5], mat.wall, [10, 4.25, -0.25]);
-box(scene, [20.3, 0.26, 0.42], mat.ivory, [0, 7.95, -6.78]);
+box(scene, [20, 9.5, 0.36], mat.wall, [0, 4.75, -7]);
+box(scene, [0.36, 9.5, 20.5], mat.wall, [-10, 4.75, 3.25]);
+box(scene, [0.36, 9.5, 20.5], mat.wall, [10, 4.75, 3.25]);
+box(scene, [20.3, 0.26, 0.42], mat.ivory, [0, 8.95, -6.78]);
 box(scene, [20.3, 0.28, 0.42], mat.ivory, [0, 0.5, -6.78]);
 box(scene, [0.42, 0.28, 13.5], mat.ivory, [-9.78, 0.5, -0.25]);
 box(scene, [0.42, 0.28, 13.5], mat.ivory, [9.78, 0.5, -0.25]);
@@ -386,6 +386,120 @@ function wreath() {
   ribbonBow(0, centerY + 1.02, centerZ - 0.12, mat.redRibbon, 0.68);
 }
 wreath();
+
+function addChristmasTree() {
+  const tree = new THREE.Group();
+  tree.position.set(8.55, 0, -5.15);
+  scene.add(tree);
+
+  const trunkMaterial = new THREE.MeshStandardMaterial({ color: '#503927', roughness: 1 });
+  cylinder(tree, 0.12, 0.18, 1.25, trunkMaterial, [0, 0.63, 0], 12);
+
+  const tiers = [
+    [0.35, 1.28, 2.2],
+    [1.05, 1.12, 2.15],
+    [1.78, 0.94, 2.08],
+    [2.48, 0.76, 2.0],
+    [3.15, 0.58, 1.88],
+    [3.8, 0.4, 1.72],
+    [4.38, 0.24, 1.55],
+  ];
+  tiers.forEach(([base, radius, height], index) => {
+    const bough = new THREE.Mesh(
+      new THREE.ConeGeometry(radius, height, 14, 3),
+      mat.evergreen[(index + 1) % mat.evergreen.length],
+    );
+    bough.position.y = base + height / 2;
+    bough.castShadow = true;
+    bough.receiveShadow = true;
+    tree.add(bough);
+  });
+
+  const lightWire = new THREE.MeshStandardMaterial({ color: '#b18a4d', metalness: 0.55, roughness: 0.32 });
+  const warmLight = new THREE.MeshBasicMaterial({ color: '#ffe5a7', toneMapped: false });
+  const wirePoints = [];
+  const lightPoints = [];
+  const turns = 5.5;
+  for (let i = 0; i <= 180; i += 1) {
+    const t = i / 180;
+    const angle = t * Math.PI * 2 * turns;
+    const radius = 1.18 * (1 - t) + 0.08;
+    const y = 0.7 + t * 5.25;
+    const point = new THREE.Vector3(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
+    wirePoints.push(point);
+    if (i % 4 === 0) lightPoints.push(point);
+  }
+  const wire = new THREE.Mesh(
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(wirePoints), 240, 0.014, 5, false),
+    lightWire,
+  );
+  tree.add(wire);
+  lightPoints.forEach((point) => {
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6), warmLight);
+    bulb.position.copy(point);
+    tree.add(bulb);
+  });
+
+  const ornaments = [
+    new THREE.MeshStandardMaterial({ color: '#a83237', metalness: 0.18, roughness: 0.24 }),
+    new THREE.MeshStandardMaterial({ color: '#d8b979', metalness: 0.65, roughness: 0.2 }),
+    new THREE.MeshStandardMaterial({ color: '#e8d9bd', metalness: 0.25, roughness: 0.24 }),
+  ];
+  const ornamentHeights = [1.0, 1.55, 2.15, 2.75, 3.35, 3.95, 4.5, 5.0];
+  ornamentHeights.forEach((y, row) => {
+    const count = row < 2 ? 5 : 4;
+    const radius = 1.22 * (1 - y / 6.2);
+    for (let i = 0; i < count; i += 1) {
+      const angle = (i / count) * Math.PI * 2 + row * 0.58;
+      const ornament = new THREE.Mesh(
+        new THREE.SphereGeometry(row % 3 === 0 ? 0.12 : 0.1, 12, 10),
+        ornaments[(i + row) % ornaments.length],
+      );
+      ornament.position.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
+      ornament.castShadow = true;
+      tree.add(ornament);
+      const cap = new THREE.Mesh(
+        new THREE.SphereGeometry(0.035, 8, 6),
+        mat.brass,
+      );
+      cap.position.set(ornament.position.x, y + 0.11, ornament.position.z);
+      tree.add(cap);
+    }
+  });
+
+  const starShape = new THREE.Shape();
+  for (let i = 0; i < 10; i += 1) {
+    const angle = Math.PI / 2 + (i * Math.PI) / 5;
+    const radius = i % 2 === 0 ? 0.34 : 0.15;
+    const x = Math.cos(angle) * radius;
+    const y = Math.sin(angle) * radius;
+    if (i === 0) starShape.moveTo(x, y);
+    else starShape.lineTo(x, y);
+  }
+  starShape.closePath();
+  const star = new THREE.Mesh(
+    new THREE.ExtrudeGeometry(starShape, { depth: 0.08, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 2 }),
+    new THREE.MeshStandardMaterial({ color: '#e8c879', emissive: '#9a6a22', emissiveIntensity: 0.55, metalness: 0.75, roughness: 0.24 }),
+  );
+  star.position.set(0, 6.05, 0.03);
+  tree.add(star);
+
+  const gifts = [
+    { x: -0.72, z: 0.08, size: [0.8, 0.48, 0.65], material: ornaments[0] },
+    { x: 0.62, z: 0.15, size: [0.72, 0.6, 0.68], material: mat.libraryTrim },
+    { x: 0.08, z: 0.72, size: [0.88, 0.42, 0.56], material: mat.blueRibbon },
+  ];
+  gifts.forEach(({ x, z, size, material }) => {
+    box(tree, size, material, [x, size[1] / 2, z]);
+    box(tree, [size[0] + 0.025, 0.055, 0.09], mat.brass, [x, size[1] + 0.01, z]);
+    box(tree, [0.08, size[1] + 0.025, size[2] + 0.025], mat.brass, [x, size[1] / 2, z]);
+  });
+
+  const glow = new THREE.PointLight('#ffd18c', 1.7, 7, 2);
+  glow.position.set(0, 3.2, 0.2);
+  tree.add(glow);
+}
+addChristmasTree();
 
 function diningTable() {
   const table = new THREE.Group();
