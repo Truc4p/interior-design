@@ -772,9 +772,14 @@ function builtInLibrary() {
     cylinder(library, 0.055, 0.055, 0.08, mat.brass, [x + 0.08, y, ladderZ - 0.74], 10);
     cylinder(library, 0.055, 0.055, 0.08, mat.brass, [x + 0.08, y, ladderZ + 0.74], 10);
   }
-  for (let i = 0; i <= 25; i += 1) {
-    const t = i / 25;
-    leaf(wallX + 0.45, 6.93 + Math.sin(t * Math.PI) * 0.18, centerZ - width / 2 + t * (width + 0.35), 0.8 - t * 1.5, 0.72 + (i % 3) * 0.08, i % 4);
+  for (let i = 0; i <= 60; i += 1) {
+    const t = i / 60;
+    const z = centerZ - width / 2 - 0.12 + t * (width + 0.24);
+    const y = 7.02 - Math.sin(Math.PI * t) * 0.42;
+    for (const side of [-1, 1]) {
+      leaf(wallX + 0.44 + side * 0.1, y + (Math.random() - 0.5) * 0.08, z, Math.sin(Math.PI * t) * side * 0.7, 0.75 + Math.random() * 0.22, i % 4);
+    }
+    if (i % 7 === 0) berries(wallX + 0.3, y - 0.02, z, 3);
   }
 }
 builtInLibrary();
