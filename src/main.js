@@ -1053,22 +1053,49 @@ function builtInLibrary() {
   box(library, [0.24, 0.13, 1.9], mat.libraryTrim, [artX, 5.94, artworkZ]);
   box(library, [0.24, 0.13, 1.9], mat.libraryTrim, [artX, 2.66, artworkZ]);
 
+  // A wall-mounted brass track carries the ladder across the bookcase.
+  const trackX = wallX + 0.68;
+  const trackY = 6.82;
+  const track = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.035, 0.035, width + 0.42, 12),
+    mat.brass,
+  );
+  track.rotation.x = Math.PI / 2;
+  track.position.set(trackX, trackY, centerZ);
+  library.add(track);
+  for (const z of [centerZ - 2.45, centerZ, centerZ + 2.45]) {
+    box(library, [0.08, 0.32, 0.14], mat.libraryTrim, [wallX + 0.25, trackY, z]);
+    box(library, [0.42, 0.07, 0.07], mat.libraryTrim, [wallX + 0.48, trackY, z]);
+  }
+
   // Leaning timber rails and brass rungs form a movable library ladder.
-  const ladderX = wallX + 1.08;
   const ladderZ = centerZ - 0.15;
-  const ladderAngle = 0.16;
+  const ladderAngle = 0.17;
+  const ladderHeight = 6.45;
+  const ladderCenterY = ladderHeight / 2 + 0.14;
+  const ladderX = trackX + Math.sin(ladderAngle) * (trackY - ladderCenterY);
   const ladder = new THREE.Group();
-  ladder.position.y = -0.33;
   library.add(ladder);
   for (const z of [ladderZ - 0.74, ladderZ + 0.74]) {
-    box(ladder, [0.13, 5.05, 0.13], mat.libraryTrim, [ladderX, 2.85, z], [0, 0, ladderAngle]);
+    box(ladder, [0.16, ladderHeight, 0.16], mat.libraryTrim, [ladderX, ladderCenterY, z], [0, 0, ladderAngle]);
   }
-  for (let rung = 0; rung < 7; rung += 1) {
-    const y = 0.95 + rung * 0.64;
-    const x = ladderX - Math.sin(ladderAngle) * (y - 2.85);
-    box(ladder, [0.08, 0.08, 1.52], mat.libraryWood, [x, y, ladderZ], [0, 0, ladderAngle]);
-    cylinder(ladder, 0.055, 0.055, 0.08, mat.brass, [x + 0.08, y, ladderZ - 0.74], 10);
-    cylinder(ladder, 0.055, 0.055, 0.08, mat.brass, [x + 0.08, y, ladderZ + 0.74], 10);
+  for (let rung = 0; rung < 9; rung += 1) {
+    const y = 0.55 + rung * 0.68;
+    const x = ladderX - Math.sin(ladderAngle) * (y - ladderCenterY);
+    box(ladder, [0.1, 0.1, 1.5], mat.libraryWood, [x, y, ladderZ], [0, 0, ladderAngle]);
+    for (const side of [-1, 1]) {
+      cylinder(ladder, 0.045, 0.045, 0.08, mat.brass, [x + 0.09, y, ladderZ + side * 0.74], 10);
+    }
+  }
+  for (const z of [ladderZ - 0.74, ladderZ + 0.74]) {
+    box(ladder, [0.1, 0.4, 0.1], mat.libraryTrim, [trackX, trackY - 0.13, z]);
+    const roller = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.13, 0.13, 0.12, 16),
+      mat.brass,
+    );
+    roller.rotation.z = Math.PI / 2;
+    roller.position.set(trackX, trackY + 0.13, z);
+    ladder.add(roller);
   }
   for (let i = 0; i <= 60; i += 1) {
     const t = i / 60;
