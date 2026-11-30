@@ -505,10 +505,71 @@ function chandelier() {
 }
 chandelier();
 
+function consoleGallery() {
+  const gallery = new THREE.Group();
+  gallery.position.set(7.15, 0, 0);
+  scene.add(gallery);
+
+  // A small console gallery beside the dining room, like a formal entry.
+  box(gallery, [0.22, 0.18, 5.7], mat.walnut, [1.85, 1.18, -2.1]);
+  box(gallery, [0.26, 0.12, 5.45], mat.brass, [1.82, 1.31, -2.1]);
+  for (const z of [-4.55, 0.35]) {
+    for (const x of [1.72, 2.08]) box(gallery, [0.12, 1.05, 0.12], mat.darkWood, [x, 0.58, z]);
+  }
+  box(gallery, [0.13, 0.13, 5.05], mat.darkWood, [1.9, 0.38, -2.1]);
+
+  // Upholstered ottomans in front of the console.
+  for (const z of [-3.15, -0.95]) {
+    box(gallery, [1.15, 0.55, 1.15], mat.upholstery, [0.15, 0.36, z], [0, 0.03, 0]);
+    box(gallery, [1.05, 0.12, 1.05], mat.linen, [0.15, 0.69, z]);
+    for (const x of [-0.34, 0.34]) {
+      for (const ottomanZ of [z - 0.38, z + 0.38]) {
+        cylinder(gallery, 0.055, 0.075, 0.28, mat.darkWood, [x + 0.15, 0.14, ottomanZ], 10);
+      }
+    }
+  }
+
+  // Matching brass lamps and a porcelain floral arrangement.
+  for (const z of [-4.25, 0.05]) {
+    cylinder(gallery, 0.12, 0.18, 0.12, mat.brass, [1.72, 1.43, z], 18);
+    cylinder(gallery, 0.045, 0.055, 0.86, mat.brass, [1.72, 1.88, z], 12);
+    cylinder(gallery, 0.19, 0.27, 0.7, mat.ivory, [1.72, 2.55, z], 20, true);
+  }
+
+  cylinder(gallery, 0.34, 0.48, 0.42, mat.limestone, [1.68, 1.61, -2.1], 18);
+  for (let i = 0; i < 9; i += 1) {
+    const angle = (i / 9) * Math.PI * 2;
+    leaf(1.68 + Math.cos(angle) * 0.28, 2.05 + (i % 3) * 0.12, -2.1 + Math.sin(angle) * 0.22, angle, 0.65);
+  }
+  for (let i = 0; i < 7; i += 1) {
+    const angle = (i / 7) * Math.PI * 2;
+    sphere(gallery, 0.07, mat.berry, [
+      1.68 + Math.cos(angle) * 0.29,
+      2.15 + Math.sin(i * 1.7) * 0.12,
+      -2.1 + Math.sin(angle) * 0.24,
+    ], [1, 1, 1], 10);
+  }
+
+  // Framed winter print above the console.
+  box(gallery, [0.12, 3.25, 3.25], mat.darkWood, [1.58, 4.65, -2.1]);
+  box(gallery, [0.05, 2.82, 2.82], mat.ivory, [1.49, 4.65, -2.1]);
+  box(gallery, [0.035, 2.05, 2.05], mat.blueRibbon, [1.45, 4.65, -2.1]);
+  for (const z of [-2.87, -1.33]) {
+    ribbonBow(1.42, 4.9, z, mat.redRibbon, 0.42);
+  }
+
+  // Small stack of books and decorative objects.
+  box(gallery, [0.32, 0.08, 0.95], mat.ivory, [1.56, 1.42, -2.1]);
+  box(gallery, [0.28, 0.08, 0.82], mat.blueRibbon, [1.56, 1.51, -2.1]);
+  sphere(gallery, 0.13, mat.brass, [1.56, 1.68, -2.1], [1, 1.55, 1], 12);
+}
+consoleGallery();
+
 const views = [
   { position: new THREE.Vector3(0, 6.25, 15.8), target: new THREE.Vector3(0, 3.15, -0.7), label: 'The dining room' },
   { position: new THREE.Vector3(1.2, 5.3, 5.8), target: new THREE.Vector3(0, 3.4, -5.2), label: 'Evergreen by the firelight' },
   { position: new THREE.Vector3(-8.8, 6.2, 12.5), target: new THREE.Vector3(0, 3, -0.5), label: 'A table set for the season' },
+  { position: new THREE.Vector3(8.8, 5.1, 7.8), target: new THREE.Vector3(8.9, 3.1, -2.1), label: 'The console gallery' },
 ];
 let viewIndex = 0;
 let desiredPosition = views[0].position.clone();
