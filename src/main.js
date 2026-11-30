@@ -20,8 +20,7 @@ const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerH
 const clock = new THREE.Clock();
 
 const mat = {
-  wall: new THREE.MeshStandardMaterial({ color: '#e8e1d4', roughness: 0.92 }),
-  sideWall: new THREE.MeshStandardMaterial({ color: '#cfc2a9', roughness: 0.88 }),
+  wall: new THREE.MeshBasicMaterial({ color: '#e8e1d4' }),
   ivory: new THREE.MeshStandardMaterial({ color: '#f0e9dd', roughness: 0.75 }),
   limestone: new THREE.MeshStandardMaterial({ color: '#cfc2a9', roughness: 0.88 }),
   walnut: new THREE.MeshStandardMaterial({ color: '#61442f', roughness: 0.38 }),
@@ -168,8 +167,8 @@ floor.receiveShadow = true;
 scene.add(floor);
 
 box(scene, [20, 9.5, 0.36], mat.wall, [0, 4.75, -7]);
-box(scene, [0.36, 9.5, 20.5], mat.sideWall, [-10, 4.75, 3.25]);
-box(scene, [0.36, 9.5, 20.5], mat.sideWall, [10, 4.75, 3.25]);
+box(scene, [0.36, 9.5, 20.5], mat.wall, [-10, 4.75, 3.25]);
+box(scene, [0.36, 9.5, 20.5], mat.wall, [10, 4.75, 3.25]);
 box(scene, [20.3, 0.26, 0.42], mat.ivory, [0, 8.95, -6.78]);
 box(scene, [20.3, 0.28, 0.42], mat.ivory, [0, 0.14, -6.78]);
 box(scene, [0.42, 0.28, 20.5], mat.ivory, [-9.78, 0.14, 3.25]);
