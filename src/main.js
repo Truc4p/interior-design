@@ -50,7 +50,7 @@ const mat = {
 const hemi = new THREE.HemisphereLight('#fff5e3', '#655441', 1.9);
 scene.add(hemi);
 const daylight = new THREE.DirectionalLight('#fff0d6', 2.6);
-daylight.position.set(-6, 12, 9);
+daylight.position.set(0, 12, 12);
 daylight.castShadow = true;
 daylight.shadow.mapSize.set(1024, 1024);
 daylight.shadow.camera.left = -12;
