@@ -533,10 +533,6 @@ function consoleGallery() {
   }
 
   cylinder(gallery, 0.34, 0.48, 0.42, mat.limestone, [1.68, 1.61, -2.1], 18);
-  for (let i = 0; i < 9; i += 1) {
-    const angle = (i / 9) * Math.PI * 2;
-    leaf(1.68 + Math.cos(angle) * 0.28, 2.05 + (i % 3) * 0.12, -2.1 + Math.sin(angle) * 0.22, angle, 0.65);
-  }
   for (let i = 0; i < 7; i += 1) {
     const angle = (i / 7) * Math.PI * 2;
     sphere(gallery, 0.07, mat.berry, [
