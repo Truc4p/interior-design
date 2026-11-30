@@ -727,14 +727,18 @@ function consoleGallery() {
   });
   landscapeMaterial.map.colorSpace = THREE.SRGBColorSpace;
 
+  const wallArt = new THREE.Group();
+  wallArt.position.x = 0.99;
+  gallery.add(wallArt);
+
   // A dark antique frame and a blue-ribbon evergreen wreath anchor the vignette.
-  box(gallery, [0.16, 3.35, 3.35], mat.darkWood, [1.58, 4.72, -2.1]);
-  box(gallery, [0.07, 3.08, 3.08], mat.libraryTrim, [1.48, 4.72, -2.1]);
-  box(gallery, [0.035, 2.72, 2.72], mat.brass, [1.43, 4.72, -2.1]);
-  box(gallery, [0.025, 2.58, 2.58], landscapeMaterial, [1.405, 4.72, -2.1], [0, 0, 0], false);
+  box(wallArt, [0.16, 3.35, 3.35], mat.darkWood, [1.58, 4.72, -2.1]);
+  box(wallArt, [0.07, 3.08, 3.08], mat.libraryTrim, [1.48, 4.72, -2.1]);
+  box(wallArt, [0.035, 2.72, 2.72], mat.brass, [1.43, 4.72, -2.1]);
+  box(wallArt, [0.025, 2.58, 2.58], landscapeMaterial, [1.405, 4.72, -2.1], [0, 0, 0], false);
   const wreath = new THREE.Group();
   wreath.position.set(1.37, 4.85, -2.1);
-  gallery.add(wreath);
+  wallArt.add(wreath);
   for (let i = 0; i < 36; i += 1) {
     const angle = (i / 36) * Math.PI * 2;
     const y = Math.cos(angle) * 0.67;
@@ -745,10 +749,30 @@ function consoleGallery() {
     }
   }
   for (const side of [-1, 1]) {
-    sphere(wreath, 0.16, mat.blueRibbon, [-0.08, 0.88, side * 0.17], [0.65, 1.05, 1.45], 12);
-    box(wreath, [0.055, 0.68, 0.18], mat.blueRibbon, [-0.1, 0.32, side * 0.08], [side * 0.12, 0, side * -0.08]);
+    const loopShape = new THREE.Shape();
+    loopShape.moveTo(0, 0);
+    loopShape.bezierCurveTo(side * 0.2, 0.24, side * 0.49, 0.38, side * 0.62, 0.2);
+    loopShape.bezierCurveTo(side * 0.72, 0.04, side * 0.41, -0.14, side * 0.06, -0.08);
+    loopShape.bezierCurveTo(side * 0.25, 0.03, side * 0.29, 0.12, 0, 0);
+    loopShape.closePath();
+    const loop = new THREE.Mesh(new THREE.ShapeGeometry(loopShape, 16), mat.blueRibbon);
+    loop.position.set(-0.09, 0.91, side * 0.13);
+    loop.rotation.y = -Math.PI / 2;
+    wreath.add(loop);
+
+    const tailShape = new THREE.Shape();
+    tailShape.moveTo(0, 0);
+    tailShape.bezierCurveTo(side * 0.12, -0.2, side * 0.13, -0.42, side * 0.2, -0.67);
+    tailShape.lineTo(side * 0.05, -0.59);
+    tailShape.lineTo(-side * 0.09, -0.73);
+    tailShape.bezierCurveTo(-side * 0.04, -0.43, -side * 0.12, -0.16, 0, 0);
+    tailShape.closePath();
+    const tail = new THREE.Mesh(new THREE.ShapeGeometry(tailShape, 12), mat.blueRibbon);
+    tail.position.set(-0.09, 0.85, side * 0.055);
+    tail.rotation.y = -Math.PI / 2;
+    wreath.add(tail);
   }
-  sphere(wreath, 0.12, mat.blueRibbon, [-0.12, 0.86, 0], [0.7, 0.85, 0.75], 12);
+  sphere(wreath, 0.115, mat.blueRibbon, [-0.13, 0.9, 0], [0.6, 0.85, 0.85], 12);
 
   // Books, a keepsake box, a small portrait and glass vessels finish the tabletop.
   box(gallery, [0.42, 0.07, 0.9], mat.ivory, [1.55, 1.43, -2.62]);
