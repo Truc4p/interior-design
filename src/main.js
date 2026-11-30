@@ -912,8 +912,9 @@ function builtInLibrary() {
   const wallX = -9.58;
   const centerZ = -1.2;
   const width = 5.7;
-  const height = 6.7;
+  const height = 6.97;
   const frontX = wallX + 0.42;
+  const builtInCenterY = height / 2;
   const glass = new THREE.MeshPhysicalMaterial({
     color: '#cbd2c8',
     roughness: 0.18,
@@ -923,11 +924,11 @@ function builtInLibrary() {
   });
 
   // Warm oak backing and substantial trim make this read as built-in cabinetry.
-  box(library, [0.3, height, width], mat.libraryWood, [wallX, 3.62, centerZ]);
+  box(library, [0.3, height, width], mat.libraryWood, [wallX, builtInCenterY, centerZ]);
   box(library, [0.42, 0.2, width + 0.34], mat.libraryTrim, [wallX + 0.02, 6.98, centerZ]);
-  box(library, [0.42, 0.16, width + 0.22], mat.libraryTrim, [wallX + 0.02, 0.42, centerZ]);
+  box(library, [0.42, 0.42, width + 0.22], mat.libraryTrim, [wallX + 0.02, 0.21, centerZ]);
   for (const z of [centerZ - width / 2, centerZ + width / 2]) {
-    box(library, [0.46, height, 0.2], mat.libraryTrim, [wallX + 0.02, 3.62, z]);
+    box(library, [0.46, height, 0.2], mat.libraryTrim, [wallX + 0.02, builtInCenterY, z]);
   }
 
   // Lower cupboards and drawers echo the solid base in the reference image.
@@ -1045,15 +1046,18 @@ function builtInLibrary() {
   const ladderX = wallX + 1.08;
   const ladderZ = centerZ - 0.15;
   const ladderAngle = 0.16;
+  const ladder = new THREE.Group();
+  ladder.position.y = -0.33;
+  library.add(ladder);
   for (const z of [ladderZ - 0.74, ladderZ + 0.74]) {
-    box(library, [0.13, 5.05, 0.13], mat.libraryTrim, [ladderX, 2.85, z], [0, 0, ladderAngle]);
+    box(ladder, [0.13, 5.05, 0.13], mat.libraryTrim, [ladderX, 2.85, z], [0, 0, ladderAngle]);
   }
   for (let rung = 0; rung < 7; rung += 1) {
     const y = 0.95 + rung * 0.64;
     const x = ladderX - Math.sin(ladderAngle) * (y - 2.85);
-    box(library, [0.08, 0.08, 1.52], mat.libraryWood, [x, y, ladderZ], [0, 0, ladderAngle]);
-    cylinder(library, 0.055, 0.055, 0.08, mat.brass, [x + 0.08, y, ladderZ - 0.74], 10);
-    cylinder(library, 0.055, 0.055, 0.08, mat.brass, [x + 0.08, y, ladderZ + 0.74], 10);
+    box(ladder, [0.08, 0.08, 1.52], mat.libraryWood, [x, y, ladderZ], [0, 0, ladderAngle]);
+    cylinder(ladder, 0.055, 0.055, 0.08, mat.brass, [x + 0.08, y, ladderZ - 0.74], 10);
+    cylinder(ladder, 0.055, 0.055, 0.08, mat.brass, [x + 0.08, y, ladderZ + 0.74], 10);
   }
   for (let i = 0; i <= 60; i += 1) {
     const t = i / 60;
