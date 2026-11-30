@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ddd4c4" />
+    <meta name="description" content="An interactive Three.js holiday dining room inspired by timeless winter interiors." />
+    <title>Maison d'Hiver — The Holiday House</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <main class="experience">
+      <canvas id="scene" aria-label="A three-dimensional holiday dining room with a decorated fireplace, dinner table, and evergreen garlands"></canvas>
+      <div class="shade" aria-hidden="true"></div>
+      <header class="masthead">
+        <a class="brand" href="/" aria-label="Maison d'Hiver home">MAISON <span>D'HIVER</span></a>
+        <div class="season">A HOUSE FOR THE HOLIDAYS <i></i> WINTER 2026</div>
+      </header>
+      <section class="intro" aria-label="Holiday house introduction">
+        <p class="eyebrow"><span></span> An invitation to stay awhile</p>
+        <h1>Gather<br />in good <em>company.</em></h1>
+        <p class="description">A little candlelight, something simmering, and a place saved just for you.</p>
+        <button id="explore" class="explore" type="button">
+          <span class="explore-mark" aria-hidden="true">↗</span>
+          <span>Step inside</span>
+        </button>
+      </section>
+      <aside class="caption" aria-live="polite">
+        <span class="caption-count"><span id="view-count">01</span><i></i>03</span>
+        <span id="view-name">The dining room</span>
+      </aside>
+      <footer class="footer">
+        <span class="footer-note">A WINTER HOUSE <i></i> MADE FOR GATHERING</span>
+        <div class="view-actions">
+          <span class="drag-hint"><b>↔</b> DRAG TO LOOK AROUND</span>
+          <button id="change-view" type="button" aria-label="Show the next room view">CHANGE VIEW <span>↗</span></button>
+        </div>
+      </footer>
+      <div id="loading" class="loading" role="status"><span></span>Lighting the fire…</div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
