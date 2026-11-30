@@ -356,56 +356,18 @@ function mantelGarland() {
     }
     if (i % 7 === 0) berries(x, y, -5.2, 3);
   }
+  for (const side of [-1, 1]) {
+    for (let i = 0; i <= 22; i += 1) {
+      const t = i / 22;
+      const y = THREE.MathUtils.lerp(3.9, 1.2, t);
+      leaf(side * 2.76, y, -5.35, side * 0.6, 0.8 + Math.random() * 0.35);
+      leaf(side * 2.9, y + 0.05, -5.28, -side * 0.65, 0.78 + Math.random() * 0.3);
+      if (i % 7 === 1) berries(side * 2.82, y, -5.15, 3);
+    }
+  }
   ribbonBow(0, 4.25, -5.12, mat.blueRibbon, 0.8);
 }
 mantelGarland();
-
-function fireplaceGreenery() {
-  const x = 3.55;
-  const z = -5.05;
-
-  cylinder(scene, 0.22, 0.28, 0.48, mat.ivory, [x, 0.58, z], 18);
-  cylinder(scene, 0.14, 0.22, 0.12, mat.ivory, [x, 0.88, z], 18);
-
-  const branches = [
-    { angle: -0.95, length: 1.35 },
-    { angle: -0.55, length: 1.55 },
-    { angle: -0.12, length: 1.42 },
-    { angle: 0.28, length: 1.58 },
-    { angle: 0.72, length: 1.32 },
-  ];
-
-  branches.forEach(({ angle, length }, branchIndex) => {
-    const stem = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.018, 0.025, length, 8),
-      mat.pineBark,
-    );
-    stem.position.set(
-      x - Math.sin(angle) * length * 0.42,
-      0.9 + length * 0.38,
-      z,
-    );
-    stem.rotation.z = angle;
-    stem.castShadow = true;
-    scene.add(stem);
-
-    for (let i = 0; i < 5; i += 1) {
-      const t = (i + 1) / 6;
-      const offsetY = t * length * 0.72;
-      const offsetX = -Math.sin(angle) * offsetY;
-      const side = i % 2 === 0 ? -1 : 1;
-      leaf(
-        x + offsetX + side * (0.16 + (i % 3) * 0.035),
-        1.02 + offsetY,
-        z + 0.03,
-        angle + side * 0.55,
-        0.72,
-        (branchIndex + i) % mat.evergreen.length,
-      );
-    }
-  });
-}
-fireplaceGreenery();
 
 function wreath() {
   const centerY = 5.55;
@@ -483,10 +445,6 @@ function diningTable() {
       sphere(table, 0.13, mat.orange, [x, y, z], [1, 0.94, 1], 12);
       sphere(table, 0.025, mat.evergreen[3], [x, y + 0.12, z], [1, 0.45, 1], 8);
     }
-  }
-  for (let i = 0; i < 18; i += 1) {
-    const angle = i * 2.4;
-    leaf(Math.cos(angle) * (0.48 + Math.random() * 0.7), 1.9, 0.15 + Math.sin(angle) * 0.32, angle, 0.65);
   }
   return candles;
 }
@@ -592,9 +550,6 @@ function consoleGallery() {
   box(gallery, [0.12, 3.25, 3.25], mat.darkWood, [1.58, 4.65, -2.1]);
   box(gallery, [0.05, 2.82, 2.82], mat.ivory, [1.49, 4.65, -2.1]);
   box(gallery, [0.035, 2.05, 2.05], mat.blueRibbon, [1.45, 4.65, -2.1]);
-  for (const z of [-2.87, -1.33]) {
-    ribbonBow(1.42, 4.9, z, mat.redRibbon, 0.42);
-  }
 
   // Small stack of books and decorative objects.
   box(gallery, [0.32, 0.08, 0.95], mat.ivory, [1.56, 1.42, -2.1]);
