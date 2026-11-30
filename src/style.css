@@ -25,7 +25,7 @@ button { font: inherit; }
     linear-gradient(180deg, rgba(27, 26, 22, 0.14), transparent 18%);
 }
 
-.masthead, .intro, .caption, .footer, .loading { position: absolute; z-index: 2; }
+.masthead, .caption, .footer, .loading { position: absolute; z-index: 2; }
 .masthead {
   inset: 0 0 auto;
   height: 84px;
@@ -37,7 +37,7 @@ button { font: inherit; }
 }
 .brand { color: var(--cream); font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-decoration: none; }
 .brand span { margin-left: 5px; font-weight: 400; }
-.season, .eyebrow, .caption-count, .footer, #change-view {
+.season, .caption-count, .footer, #change-view {
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.18em;
@@ -45,35 +45,6 @@ button { font: inherit; }
 .season { color: rgba(249, 245, 235, 0.79); }
 .season i, .footer-note i { display: inline-block; width: 3px; height: 3px; margin: 0 10px 2px; border-radius: 50%; background: var(--gold); }
 
-.intro {
-  top: 50%;
-  left: clamp(24px, 10.4vw, 160px);
-  width: min(440px, 44vw);
-  transform: translateY(-42%);
-  text-shadow: 0 2px 20px rgba(24, 22, 19, 0.22);
-}
-.eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 23px; color: var(--gold); text-transform: uppercase; }
-.eyebrow span { width: 23px; height: 1px; background: var(--gold); }
-h1 {
-  margin: 0;
-  font: 400 clamp(54px, 6.7vw, 96px)/0.96 'Playfair Display', Georgia, serif;
-  letter-spacing: -0.06em;
-}
-h1 em { color: #d9c393; font-weight: 400; }
-.description { max-width: 325px; margin: 23px 0 0; color: rgba(249, 245, 235, 0.82); font-size: 13px; line-height: 1.8; }
-.explore { display: flex; align-items: center; gap: 13px; margin-top: 32px; padding: 0; border: 0; color: var(--cream); background: none; font-size: 11px; cursor: pointer; }
-.explore-mark {
-  display: grid;
-  width: 39px;
-  height: 39px;
-  place-items: center;
-  border: 1px solid rgba(248, 242, 231, 0.65);
-  border-radius: 50%;
-  color: var(--gold);
-  font-size: 16px;
-  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
-}
-.explore:hover .explore-mark, .explore:focus-visible .explore-mark { color: #28332a; background: var(--gold); transform: rotate(45deg); }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 
 .caption { right: clamp(24px, 5vw, 78px); bottom: 106px; display: grid; gap: 8px; text-align: right; }
@@ -105,9 +76,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
 @media (max-width: 700px) {
   .masthead { height: 68px; }
   .season { max-width: 190px; text-align: right; font-size: 7px; letter-spacing: 0.13em; }
-  .intro { top: 46%; width: min(370px, 78vw); }
-  h1 { font-size: clamp(56px, 12vw, 82px); }
-  .description { max-width: 270px; font-size: 12px; }
   .caption { bottom: 96px; }
   .footer { min-height: 61px; font-size: 7px; }
   .view-actions { gap: 12px; }

@@ -539,7 +539,6 @@ function changeView() {
   counter.textContent = String(viewIndex + 1).padStart(2, '0');
 }
 viewButton.addEventListener('click', changeView);
-document.querySelector('#explore').addEventListener('click', changeView);
 
 camera.position.copy(desiredPosition);
 camera.lookAt(desiredTarget);
