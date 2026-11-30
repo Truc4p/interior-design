@@ -47,13 +47,12 @@ const mat = {
   flameCore: new THREE.MeshBasicMaterial({ color: '#ffd27a', side: THREE.DoubleSide, toneMapped: false }),
 };
 
-const hemi = new THREE.HemisphereLight('#fff5e3', '#655441', 2.2);
+const hemi = new THREE.HemisphereLight('#fff5e3', '#655441', 1.9);
 scene.add(hemi);
 const daylight = new THREE.DirectionalLight('#fff0d6', 2.6);
-daylight.position.set(0, 15, 0);
+daylight.position.set(-6, 12, 9);
 daylight.castShadow = true;
-daylight.shadow.mapSize.set(2048, 2048);
-daylight.shadow.radius = 4;
+daylight.shadow.mapSize.set(1024, 1024);
 daylight.shadow.camera.left = -12;
 daylight.shadow.camera.right = 12;
 daylight.shadow.camera.top = 12;
