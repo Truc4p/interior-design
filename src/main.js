@@ -747,7 +747,7 @@ chandelier();
 
 function consoleGallery() {
   const gallery = new THREE.Group();
-  gallery.position.set(7.15, 0, 0);
+  gallery.position.set(7.15, 0, 2.6);
   scene.add(gallery);
 
   // Shallow wall mouldings give the side gallery the same tailored finish as the reference.
@@ -1071,7 +1071,7 @@ const views = [
   { position: new THREE.Vector3(0, 6.25, 15.8), target: new THREE.Vector3(0, 3.15, -0.7), label: 'The dining room' },
   { position: new THREE.Vector3(1.2, 5.3, 5.8), target: new THREE.Vector3(0, 3.4, -5.2), label: 'Evergreen by the firelight' },
   { position: new THREE.Vector3(-8.8, 6.2, 12.5), target: new THREE.Vector3(0, 3, -0.5), label: 'A table set for the season' },
-  { position: new THREE.Vector3(8.8, 5.1, 7.8), target: new THREE.Vector3(8.9, 3.1, -2.1), label: 'The console gallery' },
+  { position: new THREE.Vector3(8.8, 5.1, 9.4), target: new THREE.Vector3(8.9, 3.1, -0.5), label: 'The console gallery' },
   { position: new THREE.Vector3(-2.8, 5.1, 6.8), target: new THREE.Vector3(-8.9, 3.45, -0.7), label: 'The library ladder' },
 ];
 let viewIndex = 0;
