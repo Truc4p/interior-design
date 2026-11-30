@@ -539,6 +539,7 @@ function diningTable() {
       addSpoon(x + 0.64, z);
 
       const goblet = new THREE.Mesh(gobletGeometry, glassMaterial);
+      goblet.scale.setScalar(0.65);
       goblet.position.set(x + (z > 0 ? 0.58 : -0.58), 1.665, z + (z > 0 ? -0.29 : 0.29));
       table.add(goblet);
     }
