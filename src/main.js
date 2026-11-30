@@ -156,21 +156,21 @@ mat.limestone.map = limestoneTexture();
 mat.limestone.needsUpdate = true;
 
 const floor = new THREE.Mesh(
-  new THREE.PlaneGeometry(20, 26),
+  new THREE.PlaneGeometry(19, 19),
   new THREE.MeshStandardMaterial({ map: checkerTexture(), roughness: 0.65 }),
 );
 floor.rotation.x = -Math.PI / 2;
-floor.position.set(0, 0.01, 3.2);
+floor.position.y = 0.01;
 floor.receiveShadow = true;
 scene.add(floor);
 
 box(scene, [20, 9.5, 0.36], mat.wall, [0, 4.75, -7]);
-box(scene, [0.36, 9.5, 20.5], mat.wall, [-10, 4.75, 3.25]);
-box(scene, [0.36, 9.5, 20.5], mat.wall, [10, 4.75, 3.25]);
+box(scene, [0.36, 9.5, 16.5], mat.wall, [-10, 4.75, 1.25]);
+box(scene, [0.36, 9.5, 16.5], mat.wall, [10, 4.75, 1.25]);
 box(scene, [20.3, 0.26, 0.42], mat.ivory, [0, 8.95, -6.78]);
 box(scene, [20.3, 0.28, 0.42], mat.ivory, [0, 0.5, -6.78]);
-box(scene, [0.42, 0.28, 13.5], mat.ivory, [-9.78, 0.5, -0.25]);
-box(scene, [0.42, 0.28, 13.5], mat.ivory, [9.78, 0.5, -0.25]);
+box(scene, [0.42, 0.28, 16.5], mat.ivory, [-9.78, 0.5, 1.25]);
+box(scene, [0.42, 0.28, 16.5], mat.ivory, [9.78, 0.5, 1.25]);
 
 function addWindow(x) {
   const z = -6.76;
